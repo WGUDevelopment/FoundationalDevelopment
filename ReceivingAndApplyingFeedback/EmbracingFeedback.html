@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Receiving &amp; Applying Feedback | Embracing Feedback</title>
+<style>
+:root {
+--navy-dark: #001731;
+--navy: #002855;
+--light-blue: #EEF6F9;
+--light-gray: #F1F1F1;
+--gray: #A7A7A7;
+--blue: #0070F0;
+--sky-blue: #46B1EF;
+--green: #97E142;
+--white: #FFFFFF;
+--error: #B3261E;
+--success-dark: #315E00;
+--shadow: 0 8px 24px rgba(0, 23, 49, 0.10);
+--radius: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+margin: 0;
+font-family: Arial, Helvetica, sans-serif;
+background: var(--light-blue);
+color: var(--navy-dark);
+line-height: 1.6;
+}
+button,
+input,
+textarea,
+select {
+font: inherit;
+}
+button { cursor: pointer; }
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+outline: 4px solid var(--green);
+outline-offset: 3px;
+}
+.section {
+padding: 64px 36px;
+}
+.section-inner {
+width: min(1180px, 100%);
+margin: 0 auto;
+}
+.section-white { background: var(--white); }
+.section-light { background: var(--light-blue); }
+.section-gray { background: var(--light-gray); }
+.section-navy { background: var(--navy-dark); color: var(--white); }
+.big-heading {
+margin: 0 0 20px;
+font-size: clamp(3rem, 7vw, 5.8rem);
+line-height: 0.98;
+font-weight: 800;
+color: var(--blue);
+letter-spacing: -0.04em;
+}
+.section-navy .big-heading { color: var(--white); }
+.section-heading {
+margin: 0 0 14px;
+color: var(--navy);
+font-size: clamp(2rem, 4vw, 3rem);
+line-height: 1.1;
+font-weight: 800;
+}
+.subheading {
+margin: 0 0 16px;
+color: var(--navy);
+font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+line-height: 1.15;
+font-weight: 800;
+}
+.lead {
+margin: 0;
+max-width: 930px;
+font-size: 1.1rem;
+}
+.eyebrow {
+margin: 0 0 8px;
+color: var(--blue);
+font-weight: 800;
+text-transform: uppercase;
+letter-spacing: 0.08em;
+font-size: 0.84rem;
+}
+.hero-copy {
+margin: 0 0 28px;
+max-width: 900px;
+font-size: 1.18rem;
+}
+.start-box {
+margin-top: 32px;
+background: rgba(255,255,255,0.08);
+border: 1px solid rgba(255,255,255,0.22);
+border-radius: var(--radius);
+padding: 24px;
+max-width: 760px;
+}
+.start-box label {
+display: block;
+margin-bottom: 10px;
+font-weight: 700;
+}
+.name-row {
+display: grid;
+grid-template-columns: 1fr auto;
+gap: 12px;
+}
+input[type="text"],
+textarea,
+select {
+width: 100%;
+border: 2px solid #C9D5E3;
+border-radius: 12px;
+padding: 12px 14px;
+color: var(--navy-dark);
+background: var(--white);
+}
+textarea {
+min-height: 150px;
+resize: vertical;
+}
+.btn {
+border: 0;
+border-radius: 12px;
+padding: 12px 18px;
+font-weight: 800;
+transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.btn:hover:not(:disabled) {
+transform: translateY(-1px);
+box-shadow: 0 6px 16px rgba(0, 23, 49, 0.16);
+}
+.btn:disabled {
+cursor: not-allowed;
+opacity: 0.48;
+}
+.btn-primary {
+background: var(--blue);
+color: var(--white);
+}
+.btn-green {
+background: var(--green);
+color: var(--navy-dark);
+}
+.btn-navy {
+background: var(--navy);
+color: var(--white);
+}
+.btn-secondary {
+background: var(--light-gray);
+color: var(--navy);
+border: 1px solid #D5DCE4;
+}
+.btn-linklike {
+background: transparent;
+color: var(--blue);
+padding-inline: 4px;
+}
+.status-text {
+min-height: 24px;
+margin: 10px 0 0;
+font-weight: 700;
+}
+.objectives-grid {
+margin-top: 30px;
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 16px;
+}
+.objective-card {
+background: var(--white);
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+padding: 22px;
+border-left: 7px solid var(--sky-blue);
+}
+.objective-card strong {
+color: var(--navy);
+}
+.path-grid {
+margin-top: 30px;
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 16px;
+}
+.path-card {
+background: var(--white);
+border-radius: var(--radius);
+padding: 22px;
+box-shadow: var(--shadow);
+min-height: 190px;
+border-top: 8px solid var(--gray);
+position: relative;
+}
+.path-card.ready { border-top-color: var(--sky-blue); }
+.path-card.complete { border-top-color: var(--green); }
+.path-number {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 38px;
+height: 38px;
+border-radius: 50%;
+background: var(--navy);
+color: var(--white);
+font-weight: 800;
+margin-bottom: 12px;
+}
+.path-card h3 {
+margin: 0 0 8px;
+color: var(--navy);
+font-size: 1.18rem;
+}
+.step-shell {
+margin-top: 26px;
+background: var(--white);
+border-radius: 22px;
+box-shadow: var(--shadow);
+overflow: hidden;
+}
+.step-header {
+padding: 26px 30px;
+background: var(--navy);
+color: var(--white);
+}
+.step-header .eyebrow { color: var(--green); }
+.step-header h1 {
+margin: 0;
+font-size: clamp(2rem, 4vw, 3rem);
+line-height: 1.1;
+}
+.step-body { padding: 30px; }
+.reading-frame {
+border: 1px solid #D7E0E9;
+border-radius: 18px;
+overflow: hidden;
+background: var(--white);
+}
+.reading-topbar {
+display: flex;
+justify-content: space-between;
+gap: 16px;
+align-items: center;
+padding: 14px 18px;
+background: var(--light-gray);
+border-bottom: 1px solid #D7E0E9;
+}
+.reading-progress {
+flex: 1;
+height: 8px;
+background: #DCE5ED;
+border-radius: 999px;
+overflow: hidden;
+}
+.reading-progress > span {
+display: block;
+height: 100%;
+width: 0%;
+background: var(--blue);
+transition: width 0.25s ease;
+}
+.slide-counter {
+white-space: nowrap;
+font-size: 0.9rem;
+font-weight: 800;
+color: var(--navy);
+}
+.reading-slide {
+display: none;
+padding: 34px;
+min-height: 470px;
+animation: fadeIn 0.2s ease;
+}
+.reading-slide.active { display: block; }
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(4px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.reading-slide p {
+margin: 0 0 18px;
+font-size: 1.03rem;
+}
+.callout {
+margin: 26px 0 0;
+padding: 22px 24px;
+background: var(--light-blue);
+border-left: 8px solid var(--green);
+border-radius: 14px;
+font-size: 1.16rem;
+font-weight: 800;
+color: var(--navy);
+}
+.thought-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 18px;
+margin: 24px 0;
+}
+.thought-card {
+border-radius: 16px;
+padding: 22px;
+border: 2px solid #D5DCE4;
+}
+.thought-card.fixed {
+background: #F7F7F7;
+}
+.thought-card.growth {
+background: #F3FAEA;
+border-color: #B7D986;
+}
+.thought-card h4 {
+margin: 0 0 14px;
+color: var(--navy);
+font-size: 1.15rem;
+}
+.thought-card p {
+margin: 8px 0;
+font-size: 1rem;
+font-style: italic;
+}
+.big-question {
+margin: 22px 0;
+padding: 22px;
+border-radius: 15px;
+background: var(--navy-dark);
+color: var(--white);
+font-size: 1.18rem;
+font-weight: 800;
+text-align: center;
+}
+.feedback-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 18px;
+margin-top: 22px;
+}
+.feedback-card {
+border-radius: 16px;
+border: 1px solid #D5DCE4;
+padding: 22px;
+background: var(--light-gray);
+}
+.feedback-card h4 {
+margin: 0 0 10px;
+color: var(--navy);
+font-size: 1.2rem;
+}
+.feedback-card p { margin: 0; }
+.reading-nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 14px;
+padding: 18px;
+border-top: 1px solid #D7E0E9;
+background: var(--light-gray);
+}
+.reading-nav .right-nav {
+display: flex;
+gap: 10px;
+margin-left: auto;
+}
+.meeting-card,
+.form-card,
+.support-card {
+padding: 24px;
+border-radius: 16px;
+background: var(--light-blue);
+border: 1px solid #D0E2ED;
+margin-top: 20px;
+}
+.meeting-card h3,
+.form-card h3,
+.support-card h3 {
+margin: 0 0 10px;
+color: var(--navy);
+font-size: 1.35rem;
+}
+.meeting-card p,
+.form-card p,
+.support-card p {
+margin-top: 0;
+}
+.field {
+margin-bottom: 20px;
+}
+.field label {
+display: block;
+margin-bottom: 8px;
+color: var(--navy);
+font-weight: 800;
+}
+.field .help {
+margin: -2px 0 8px;
+color: #49627B;
+font-size: 0.92rem;
+}
+.form-actions {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+align-items: center;
+margin-top: 8px;
+}
+.success-message {
+margin-top: 16px;
+padding: 14px 16px;
+background: #F1FAE7;
+border-left: 6px solid var(--green);
+border-radius: 12px;
+color: var(--success-dark);
+font-weight: 700;
+}
+.warning-message {
+margin-top: 16px;
+padding: 14px 16px;
+background: #FFF7E8;
+border-left: 6px solid #F0A63A;
+border-radius: 12px;
+color: #6E4600;
+font-weight: 700;
+}
+.inline-note {
+font-size: 0.92rem;
+color: #4A6077;
+}
+.goal-preview {
+padding: 18px;
+border-radius: 14px;
+background: var(--white);
+border: 1px solid #D5DCE4;
+margin-bottom: 18px;
+}
+.goal-preview strong {
+color: var(--navy);
+}
+.completion-box {
+margin-top: 24px;
+padding: 28px;
+border-radius: 18px;
+background: var(--navy-dark);
+color: var(--white);
+text-align: center;
+}
+.completion-box h3 {
+margin: 0 0 10px;
+font-size: 1.65rem;
+}
+.completion-box p {
+margin: 0 auto;
+max-width: 760px;
+}
+.footer-tools {
+display: flex;
+justify-content: flex-end;
+margin-top: 26px;
+}
+.hidden { display: none !important; }
+@media (max-width: 900px) {
+.path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.objectives-grid,
+.thought-grid,
+.feedback-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+.section { padding: 46px 20px; }
+.path-grid { grid-template-columns: 1fr; }
+.name-row { grid-template-columns: 1fr; }
+.step-body { padding: 22px; }
+.reading-slide { padding: 24px 20px; min-height: 0; }
+.reading-nav { align-items: stretch; flex-direction: column; }
+.reading-nav .right-nav { margin-left: 0; }
+.reading-nav .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+*, *::before, *::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}
+.duration {margin:22px 0 0; padding-left:16px; border-left:4px solid var(--green)}
+    .duration strong {display:block; color:var(--green)}
+    .guidelines {margin:30px 0 0; background:white; color:var(--navy); border-radius:16px; box-shadow:var(--shadow)}
+    .guidelines div {display:grid; grid-template-columns:25% 1fr; gap:22px; align-items:center; padding:clamp(20px,3vw,34px); font-size:1.1rem}
+    .guidelines div + div {border-top:1px solid #cbdbe7}
+    .guidelines dt {font-weight:800}
+    .guidelines dd {margin:0}
+    @media(max-width:760px){.guidelines div{grid-template-columns:1fr;gap:6px}}
+  
+.section{padding-block:clamp(22px,4vw,46px)}
+.step-shell{margin-top:0}
+.path-card{border-top-color:var(--sky-blue);min-height:0}
+#request{max-width:620px}
+#request input{margin:6px 0 16px}
+[role=status]:not(:empty){margin-top:16px;font-weight:700}
+.next{background:#eef6f9;border-left:5px solid var(--blue);padding:18px 22px;margin:24px 0 0}
+.btn{white-space:normal;max-width:100%}
+h1,h2,h3{overflow-wrap:anywhere}
+@media(max-width:600px){.section{padding-inline:12px}.step-body,.step-header,.meeting-card,.form-card,.support-card{padding:18px}.big-heading{font-size:2.3rem}.step-header h1{font-size:1.75rem}}
+</style></head><body><main>
+<section class="section section-gray"><div class="section-inner"><div class="step-shell"><header class="step-header"><p class="eyebrow">Step 1</p><h1>Embracing Feedback</h1></header><div class="step-body">
+<p class="lead">Use the arrows to read all six sections. Then request your reflection meeting below.</p><div class="reading-frame" aria-live="polite">
+<div class="reading-topbar">
+<div class="reading-progress" aria-label="Reading progress">
+<span id="reading-progress-bar"></span>
+</div>
+<span class="slide-counter" id="slide-counter">1 of 6</span>
+</div>
+<article class="reading-slide active" data-slide="0">
+<p class="eyebrow">Embracing Feedback</p>
+<h3 class="subheading">The Power of 1% Improvement</h3>
+<p>Professional growth does not usually happen through one major breakthrough. More often, it happens through a series of small, intentional adjustments made over time. The idea of <strong>1% improvement</strong> is simple: instead of expecting yourself to become dramatically better all at once, focus on making one small improvement each time you practice a skill.</p>
+<p>In coaching, that 1% might look like asking one stronger follow-up question, allowing a few more seconds of silence before responding, narrowing an appointment to one strategy instead of several, or checking for understanding more intentionally. None of these changes may feel dramatic in a single appointment or live event, but repeated consistently, small improvements begin to change the quality of your coaching.</p>
+<p>This approach also changes how we think about feedback. Feedback does not mean that everything you are doing needs to change. Often, feedback is simply helping you identify <strong>the next small adjustment that could make you more effective</strong>. Instead of asking, <em>“Am I good at this or not?”</em> a 1% improvement mindset asks, <em>“What is one thing I can do a little better next time?”</em></p>
+<p>Trying to improve too many things at once can become overwhelming. When we identify one specific behavior, practice it intentionally, and reflect on what happened, development becomes much more manageable. Once that behavior begins to feel natural, we can choose the next area of focus. Over time, those small adjustments add up.</p>
+<div class="callout">A coach who consistently looks for their next 1% improvement becomes more intentional, adaptable, and confident.</div>
+</article>
+<article class="reading-slide" data-slide="1">
+<p class="eyebrow">Mindset</p>
+<h3 class="subheading">Growing Your Mindset</h3>
+<p>Think back over the different parts of your life where you had to learn something difficult: school, work, relationships, sports, parenting, coaching, or even learning how to handle pressure. At some point, you probably ran into something that did not come naturally to you. Maybe you struggled, made mistakes, received criticism, or watched someone else seem to “get it” faster than you did.</p>
+<p>In those moments, most of us develop a story about what that struggle means.</p>
+<div class="thought-grid">
+<div class="thought-card fixed">
+<h4>Sometimes the story sounds like:</h4>
+<p>“I’m just not good at this.”</p>
+<p>“I’ve always been bad at speaking up.”</p>
+<p>“I’m just not a confident person.”</p>
+<p>“This is just how I am.”</p>
+</div>
+<div class="thought-card growth">
+<h4>Other times, the story sounds more like:</h4>
+<p>“I’m not good at this yet.”</p>
+<p>“I need more practice.”</p>
+<p>“I can probably get better if I figure out what isn’t working.”</p>
+<p>“This is uncomfortable, but discomfort is part of learning.”</p>
+</div>
+</div>
+<p>Those two ways of thinking reflect the difference between a <strong>fixed mindset</strong> and a <strong>growth mindset</strong>.</p>
+</article>
+<article class="reading-slide" data-slide="2">
+<p class="eyebrow">Mindset</p>
+<h3 class="subheading">Fixed Mindset vs. Growth Mindset</h3>
+<p>A <strong>fixed mindset</strong> assumes that abilities are largely set. You either have a skill or you do not. When someone operates from that mindset, mistakes can feel threatening because they seem to reveal something permanent about who they are. Feedback can feel personal. Being corrected can feel embarrassing. Difficult tasks may become something to avoid because struggling seems like evidence that you are not capable.</p>
+<p>A <strong>growth mindset</strong> views ability differently. It recognizes that skills can be developed through practice, feedback, reflection, and effort. Struggle is not proof that you cannot do something; it is often evidence that you are still learning how to do it. Feedback becomes information instead of a judgment.</p>
+<p>This does not mean a growth mindset is simply “stay positive” or “believe you can do anything.” It is more practical than that. A growth mindset asks:</p>
+<div class="big-question">What can I learn from this? &nbsp; What can I try differently? &nbsp; What support might help me improve?</div>
+</article>
+<article class="reading-slide" data-slide="3">
+<p class="eyebrow">Mindset</p>
+<h3 class="subheading">Notice the Story You Tell Yourself</h3>
+<p>Your mindset also affects what happens after feedback. If feedback feels like a verdict, the natural response may be to defend yourself, explain why something happened, avoid the situation, or hope the issue simply goes away. If feedback is viewed as information for growth, the response becomes more productive: ask questions, choose a specific behavior to practice, seek support, try something different, and evaluate whether it worked.</p>
+<p>Most people do not operate with a growth mindset or a fixed mindset <strong>all the time</strong>. You might have a growth mindset in one area and a fixed mindset in another. You may welcome feedback about a skill you are still learning but become defensive when the feedback touches something you believe you should already be good at.</p>
+<p>The next time you receive feedback, pay attention to your first internal reaction. Instead of judging that reaction, notice it. Then ask yourself:</p>
+<div class="big-question">Is this thought helping me learn, or is it helping me protect myself from feeling uncomfortable?</div>
+</article>
+<article class="reading-slide" data-slide="4">
+<p class="eyebrow">Feedback Responses</p>
+<h3 class="subheading">How We Respond Matters</h3>
+<p>When we receive feedback, our response can shape what happens next just as much as the feedback itself. Two people can hear the exact same message and walk away with very different outcomes depending on how they respond. A useful way to think about feedback reactions is through four common response types: <strong>productive, defensive, clarifying, and avoidant</strong>.</p>
+<div class="feedback-grid">
+<div class="feedback-card">
+<h4>Productive</h4>
+<p>A productive response is open, thoughtful, and focused on growth. The person listens to the feedback, considers what they can learn from it, and identifies what they can do differently. A productive response does not mean automatically agreeing with every piece of feedback. It means treating the feedback as useful information rather than as a personal attack.</p>
+</div>
+<div class="feedback-card">
+<h4>Defensive</h4>
+<p>A defensive response happens when the first goal becomes protecting yourself rather than understanding the feedback. This can look like explaining, justifying, blaming circumstances, or immediately pointing out why the feedback is not fair or accurate. There may be legitimate context to share, but moving straight into defense can cause us to miss something useful in the feedback.</p>
+</div>
+</div>
+</article>
+<article class="reading-slide" data-slide="5">
+<p class="eyebrow">Feedback Responses</p>
+<h3 class="subheading">Clarify, Reflect, and Decide What Comes Next</h3>
+<div class="feedback-grid">
+<div class="feedback-card">
+<h4>Clarifying</h4>
+<p>A clarifying response is an important and healthy part of receiving feedback. Clarifying means asking questions so you fully understand what the other person observed and what improvement might look like. Questions such as, “Can you give me an example of where I could have slowed down?” can turn broad feedback into something specific and actionable.</p>
+</div>
+<div class="feedback-card">
+<h4>Avoidant</h4>
+<p>An avoidant response happens when someone tries to move away from the feedback rather than engage with it. This might look like changing the subject, staying unusually quiet, agreeing quickly without reflection, avoiding follow-up conversations, or simply not doing anything differently afterward.</p>
+</div>
+</div>
+<p style="margin-top:24px;">These response types are not permanent personality traits. Most people move between them depending on the situation, the topic, and sometimes who is delivering the feedback.</p>
+<div class="callout">A strong feedback response often combines clarifying and productive behaviors: listen, ask questions, identify the key takeaway, and decide how you will apply it. That is what turns feedback from a conversation into development.</div>
+</article>
+<div class="reading-nav">
+<button id="prev-slide" class="btn btn-secondary" type="button">← Previous</button>
+<div class="right-nav">
+<button id="next-slide" class="btn btn-primary" type="button">Next →</button>
+</div>
+</div>
+</div>
+<div class="meeting-card">
+<h3>Request Your Reflection Meeting</h3>
+<p class="lead">
+Your next step is a reflection meeting. Come prepared to discuss the reading,
+including how you tend to respond to feedback, where you notice fixed or growth
+mindset patterns, and what 1% improvement could look like in your own coaching.
+</p>
+<p>Leadership will send you the meeting details after you submit your request.</p><form id="request" data-endpoint="https://receivingandapplyingfeedback-reflectionrequest.breanna-evenson.workers.dev/" data-type="reflection_meeting"><div class="field"><label for="coach-name">First and last name</label><input type="text" id="coach-name" autocomplete="name" required></div><button id="request-reflection" class="btn btn-primary" type="submit">Request Reflection Meeting</button>
+<div role="status"></div></form></div>
+<p class="next"><strong>Next in Canvas</strong><br>After attending your meeting, go to the next Canvas page to submit your takeaways. Include what you learned about yourself and what you plan to try.</p>
+</div></div></div></section></main>
+<script>
+const request=document.querySelector('#request');
+const coach=request.querySelector('input');
+const author=document.querySelector('#author');
+if(author)coach.addEventListener('change',()=>{if(!author.value)author.value=coach.value.trim()});
+request.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=request.querySelector('button'),status=request.querySelector('[role=status]');
+  if(!coach.value.trim()){status.textContent='Enter your first and last name.';coach.focus();return;}
+  if(button.disabled)return;
+  button.disabled=true;
+  coach.readOnly=true;
+  status.textContent='Sending request…';
+  try{
+    const response=await fetch(request.dataset.endpoint,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({coach_name:coach.value.trim(),request_type:request.dataset.type,requested_at:new Date().toISOString()})
+    });
+    if(!response.ok)throw Error();
+    const result=await response.json().catch(()=>null);
+    if(result?.success===false||result?.ok===false||result?.error)throw Error();
+    status.textContent='Request sent for '+coach.value.trim()+'.';
+    button.textContent='Request sent';
+  }catch{
+    status.textContent='We couldn’t confirm your request. Check with leadership or try again.';
+    button.disabled=false;coach.readOnly=false;
+  }
+});
+
+const slides=Array.from(document.querySelectorAll('.reading-slide'));
+let index=0;
+const prev=document.querySelector('#prev-slide'),next=document.querySelector('#next-slide');
+function displaySlide(n){
+ index=n;
+ slides.forEach((slide,i)=>slide.classList.toggle('active',i===n));
+ document.querySelector('#slide-counter').textContent=(n+1)+' of '+slides.length;
+ document.querySelector('#reading-progress-bar').style.width=((n+1)/slides.length*100)+'%';
+ prev.disabled=n===0;
+ next.textContent=n===slides.length-1?'Go to meeting request ↓':'Next →';
+}
+function move(n){
+ if(n===slides.length){coach.focus();return}
+ displaySlide(n);
+ const heading=slides[n].querySelector('h3');
+ heading.tabIndex=-1;heading.focus();
+}
+prev.onclick=()=>move(Math.max(0,index-1));
+next.onclick=()=>move(index+1);
+displaySlide(0);
+
+</script>
+<script>
+(function () {
+  let lastHeight = 0;
+
+  function resizeIframe() {
+    const content = document.querySelector("main");
+
+    if (!content) return;
+
+    const height = Math.ceil(
+      content.getBoundingClientRect().height
+    ) + 10;
+
+    if (Math.abs(height - lastHeight) > 2) {
+      lastHeight = height;
+
+      window.parent.postMessage({
+        subject: "lti.frameResize",
+        height: height
+      }, "*");
+    }
+  }
+
+  window.addEventListener("load", resizeIframe);
+  window.addEventListener("resize", resizeIframe);
+
+  const observer = new ResizeObserver(resizeIframe);
+  observer.observe(document.querySelector("main"));
+
+  if (document.fonts) {
+    document.fonts.ready.then(resizeIframe);
+  }
+
+  resizeIframe();
+})();
+</script>
+</body></html>
