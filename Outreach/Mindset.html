@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outreach | Mindset of Outreach</title>
+
+  <style>
+    :root {
+      --navy-dark: #001731;
+      --navy: #002855;
+      --light-blue: #EEF6F9;
+      --light-gray: #F1F1F1;
+      --gray: #A7A7A7;
+      --blue: #0070F0;
+      --sky-blue: #46B1EF;
+      --green: #97E142;
+      --white: #FFFFFF;
+      --error: #B3261E;
+      --warning: #8A5400;
+      --shadow: 0 8px 24px rgba(0, 23, 49, 0.10);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light-blue);
+      color: var(--navy-dark);
+      line-height: 1.55;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    video:focus-visible,
+    .drop-zone:focus-visible,
+    .resource-chip:focus-visible {
+      outline: 4px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    .section {
+      padding: 70px 40px;
+    }
+
+    .section-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-light {
+      background: var(--light-blue);
+    }
+
+    .section-gray {
+      background: var(--light-gray);
+    }
+
+    .section-navy {
+      background: var(--navy-dark);
+      color: var(--white);
+    }
+
+    .big-heading {
+      margin: 0 0 22px;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: 0.98;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.04em;
+    }
+
+    .section-navy .big-heading {
+      color: var(--white);
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .step-label {
+      color: var(--blue);
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      max-width: 900px;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: #526474;
+    }
+
+    .success-text {
+      color: #2A6900;
+      font-weight: 700;
+    }
+
+    .error-text {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .primary-button,
+    .secondary-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 22px;
+      font-weight: 800;
+    }
+
+    .primary-button {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .primary-button:hover {
+      background: var(--navy);
+    }
+
+    .primary-button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .secondary-button {
+      background: var(--light-gray);
+      color: var(--navy);
+      border: 2px solid #B8CDDC;
+    }
+
+    .secondary-button:hover {
+      background: #E1EBF2;
+    }
+
+    .wide-button {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* =========================================================
+       SHARED STEP STYLES
+    ========================================================== */
+
+    .step-intro {
+      max-width: 950px;
+      margin-top: 25px;
+    }
+
+    .step-shell {
+      margin-top: 34px;
+    }
+
+    /* =========================================================
+       VIDEO
+    ========================================================== */
+
+    .video-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .video-wrap video,
+    .video-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #000;
+      border: 0;
+    }
+
+    @media (max-width: 800px) {
+      .section {
+        padding: 50px 20px;
+      }
+
+      .objectives-grid {
+        grid-template-columns: 1fr;
+      }
+
+}
+    @media (max-width: 600px) {
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+      }
+
+      .audio-progress-label {
+        display: grid;
+        gap: 4px;
+      }
+
+      .audio-screen-header,
+      .audio-question-body,
+      .audio-nav {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .audio-nav button {
+        width: 100%;
+      }
+
+      .audio-nav .nav-spacer {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+ @media(max-width:800px){.activity-grid{grid-template-columns:1fr}.big-heading{font-size:2.25rem}}
+ .section{padding-block:clamp(24px,4vw,48px)} .hero-copy{margin-bottom:0}
+ fieldset{min-width:0} .audio-nav{flex-wrap:wrap} .section-heading{overflow-wrap:anywhere}
+ </style></head><body><main>  <section
+    class="section section-white"
+    id="step-one"
+  >
+    <div class="section-inner">
+
+      <p class="step-label">
+        Step One
+      </p>
+
+      <h1 class="section-heading">
+        Mindset of Outreach
+      </h1>
+
+      <p class="lead step-intro">
+        Begin with the overview video on the mindset of outreach, bite-sized
+        coaching conversations, and what effective outreach sounds like.
+      </p>
+
+      <div class="step-shell">
+
+        <!-- PANOPTO VIDEO -->
+        <div
+          class="video-frame"
+          style="
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #000;
+          "
+        >
+          <iframe
+            src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=d2f121c4-2dde-4412-9ff7-b4bd016c53ac&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all"
+            style="
+              border: 1px solid #464646;
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              box-sizing: border-box;
+            "
+            allowfullscreen
+            allow="autoplay"
+            aria-label="Panopto Embedded Video Player"
+            aria-description="The Mindset of Outreach"
+            title="The Mindset of Outreach"
+          ></iframe>
+        </div>
+</div></div></section></main>
+
+<script>
+(function () {
+  let lastHeight = 0;
+
+  function resizeIframe() {
+    const content = document.querySelector("main");
+
+    if (!content) return;
+
+    const height = Math.ceil(
+      content.getBoundingClientRect().height
+    ) + 10;
+
+    if (Math.abs(height - lastHeight) > 2) {
+      lastHeight = height;
+
+      window.parent.postMessage({
+        subject: "lti.frameResize",
+        height: height
+      }, "*");
+    }
+  }
+
+  window.addEventListener("load", resizeIframe);
+  window.addEventListener("resize", resizeIframe);
+
+  const observer = new ResizeObserver(resizeIframe);
+  observer.observe(document.querySelector("main"));
+
+  if (document.fonts) {
+    document.fonts.ready.then(resizeIframe);
+  }
+
+  resizeIframe();
+})();
+</script>
+   
+ </body></html>
