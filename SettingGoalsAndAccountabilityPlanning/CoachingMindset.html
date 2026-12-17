@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep a Coaching Mindset | Setting Goals and Accountability Planning</title>
+<style>:root{--navy:#002855;--deep:#001731;--blue:#0070f0;--sky:#46b1ef;--lime:#97e142;--bg:#eef6f9;--ink:#18334e;--muted:#526779;--line:#cedee8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:17px/1.65 Arial,Helvetica,sans-serif;color:var(--ink)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 20px;background:var(--blue);color:white;font-weight:bold}
+button:disabled{cursor:not-allowed;background:#e0e7ec;color:#526779}
+button.secondary{background:white;color:var(--navy);border:1px solid #a8bfd0}
+a{color:#0062cd}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #277bbc;outline-offset:4px}
+.hero{background:linear-gradient(115deg,var(--deep),var(--navy));color:white;padding:54px 24px 44px;border-bottom:7px solid var(--lime)}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:2px}
+.badge{display:inline-block;background:var(--lime);color:var(--deep);border-radius:30px;padding:5px 15px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(32px,4vw,49px);line-height:1.12;max-width:850px;margin:20px 0}
+h2{line-height:1.2;font-size:29px;margin:7px 0 15px}
+h3{font-size:21px;line-height:1.35;color:var(--navy);margin:20px 0 9px}
+p{margin:10px 0 18px}
+.hero p{max-width:790px;color:#e1edf6}
+.meta{margin-top:25px;font-weight:bold}
+.container{max-width:1100px;margin:30px auto 70px;padding:0 22px}
+.card{background:white;border:1px solid #dce6ed;border-radius:16px;padding:28px;box-shadow:0 5px 18px #00285508}
+.intro{margin-bottom:26px}
+.objectives{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:0;list-style:none;}
+.objectives li{font-size:21px;line-height:1.55;padding:17px 18px;border-left:4px solid var(--sky);background:#f5f9fc;border-radius:6px;}
+.objectives li:last-child{grid-column:1/-1;text-align:center}
+label{display:block;font-weight:bold;margin:12px 0 7px}
+input,textarea{width:100%;border:1px solid #9cb4c5;border-radius:8px;padding:12px;color:var(--ink);background:white}
+textarea{min-height:175px;resize:vertical}
+.name-row{display:flex;gap:12px;align-items:end}
+.name-row>div{flex:1}
+.small{font-size:14px;color:var(--muted)}
+.status{min-height:24px;font-size:14px;color:#315766;margin:8px 0 0}
+.progress-track{height:9px;border-radius:20px;background:#dce7ee;overflow:hidden;margin:12px 0}
+.progress-track span{display:block;height:100%;width:0;background:#4c9e24}
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.roadmap a{font-size:13px;text-decoration:none;border:1px solid #cbdce8;padding:5px 10px;border-radius:20px;background:white}
+.step{margin-top:48px;scroll-margin-top:24px}
+.step-head{display:flex;gap:20px;align-items:center;background:var(--navy);color:white;padding:24px 28px;border-top:5px solid var(--lime);border-radius:14px 14px 0 0}
+.step-head h1{margin:4px 0;font-size:28px}
+.number{font-size:34px;font-weight:bold;line-height:1;border:1px solid #6c9abf;border-radius:12px;padding:17px;flex-shrink:0}
+.step-head .eyebrow{color:#c7e7fc;font-size:11px}
+.step-body{border-radius:0 0 16px 16px;border:1px solid #cbdce8;border-top:0;background:white;padding:30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.video-shell{background:#f0f6fa;border:1px solid #c2d7e6;border-radius:12px;overflow:hidden;margin:16px 0 25px}
+.placeholder{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(130deg,#002855,#133f66);color:white;text-align:center;padding:24px}
+.play-icon{width:52px;height:52px;border-radius:50%;border:1px solid #83b5d6;display:grid;place-items:center;margin-bottom:13px;color:var(--lime);font-size:23px}
+.placeholder strong{font-size:20px}
+.placeholder span:last-child{font-size:14px;color:#cce1f0}
+.video-caption{padding:14px 18px}
+.video-caption p{margin:0}
+.video-shell iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#001731}
+.video-controls{padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.video-controls button.done{background:#4c762d}
+.video-caption{padding:12px 16px}
+.callout{background:#eef7ff;border-left:4px solid var(--blue);padding:18px 22px;border-radius:6px;margin:24px 0}
+.callout p:last-child{margin-bottom:0}
+.compare{padding:18px 22px;background:#f5f8fa;border-top:3px solid #8ba2b5;border-radius:8px}
+.compare.good{border-top-color:#75b531}
+.compare h3{margin-top:0}
+.reading{margin-top:28px;border-top:1px solid var(--line);padding-top:22px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:22px 0}
+th{background:var(--navy);color:white;text-align:left}
+th,td{padding:13px 16px;border-bottom:1px solid #d7e4ed}
+tbody th{background:transparent;color:var(--navy)}
+tbody tr:nth-child(even){background:#f1f7fa}
+tfoot{font-weight:bold;background:#e7f3fa}
+.table-scroll{overflow-x:auto}
+.slide-box{margin-top:24px;border:1px solid #c3d9e9;border-radius:12px;padding:25px;background:#f8fbfe}
+.slide-top{display:flex;justify-content:space-between;gap:15px;color:#35607e;font-size:13px;font-weight:bold}
+.slide-box blockquote{margin:17px 0;padding:18px 21px;background:white;border-left:4px solid var(--sky);font-size:19px;line-height:1.6}
+.slide-box h3{margin-top:14px}
+.slide-nav{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:17px}
+.dots{display:flex;gap:7px}
+.dot{height:8px;width:8px;border-radius:50%;background:#bfcfdb}
+.dot.active{background:var(--blue)}
+.dot.answered{background:#548b2e}
+.action-row{margin-top:23px;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.reading ol li{margin:14px 0}
+.reading ol{padding-left:25px}
+.finish{background:#f0f8e9;border-left:4px solid #68a12d;padding:22px;border-radius:8px;margin-top:25px}
+footer{text-align:center;padding:25px;background:var(--deep);color:#cddce8;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:650px){.grid,.objectives{grid-template-columns:1fr}
+.objectives li:last-child{grid-column:auto}
+.hero{padding:34px 22px}
+.card,.step-body{padding:21px}
+.step-head{padding:21px 17px;gap:12px}
+.number{font-size:25px;padding:12px}
+.step-head h1{font-size:23px}
+.name-row{display:block}
+.name-row button{margin-top:12px}
+.slide-box{padding:17px}
+.dots{display:none}
+th,td{padding:10px}
+.container{padding:0 14px}
+.step{margin-top:36px}
+}
+
+main{display:flow-root;overflow-wrap:anywhere}
+.container{margin:24px auto}.step{margin:0}
+button{background:#005fc2}
+.requirement{display:grid;grid-template-columns:26% 1fr;gap:20px;align-items:center;margin-bottom:14px}
+.requirement h3,.requirement p{margin:0}
+.status{font-size:16px}
+.slide-nav{flex-wrap:wrap}
+.slide-box h3:focus{outline:none}
+@media(max-width:700px){.requirement{grid-template-columns:1fr;gap:8px}.slide-nav button{padding:9px 12px}.step-body{padding:16px}.grid{grid-template-columns:1fr}.number{padding:10px}.step-head h1{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<div class="container">
+<section class="step" id="step5">
+<header class="step-head">
+<div class="number">05</div>
+<div>
+<div class="eyebrow">Rewrite and practice</div>
+<h1>Keep a Coaching Mindset</h1>
+</div>
+</header>
+<div class="step-body">
+<p>Read each conversation excerpt. Rewrite the peer navigator’s response to keep the conversation warm, purposeful, and centered on the student’s thinking. Each scenario is independent.</p>
+<div class="callout">Complete all 4 scenarios, then download your responses as a Word document. Upload it on the next Canvas assignment page and keep a copy for your reflection meeting.</div>
+<label for="author">First and last name</label>
+<input id="author" autocomplete="name" maxlength="160">
+<article class="slide-box">
+<div class="slide-top">Scenario 1 of 4</div>
+<h3 tabindex="-1">Personal chat takes over</h3>
+<blockquote>Student: “I finished one module, but family plans took up more time than I expected this weekend.”</blockquote>
+<p class="coach">
+<strong>Peer Navigator: </strong>“That sounds like my weekend! My family wanted to go out, and then we ended up shopping for hours. Where did you all go?”</p>
+<p class="hint">Acknowledge the student’s experience and return to exploring their progress or plan.</p>
+<label for="answer1">Rewrite the Peer Navigator’s response.</label>
+<textarea id="answer1">
+</textarea>
+<div class="slide-nav">
+<button class="next">Next scenario</button>
+</div>
+</article>
+<article class="slide-box" hidden>
+<div class="slide-top">Scenario 2 of 4</div>
+<h3 tabindex="-1">Reassurance replaces exploration</h3>
+<blockquote>Student: “I did not finish the goal again. I am starting to think I am just bad at this.”</blockquote>
+<p class="coach">
+<strong>Peer Navigator: </strong>“Do not worry! You are doing amazing, and I know you can do anything you put your mind to. Next week will be better!”</p>
+<p class="hint">Offer a grounded acknowledgment and a question that helps the student examine what happened.</p>
+<label for="answer2">Rewrite the Peer Navigator’s response.</label>
+<textarea id="answer2">
+</textarea>
+<div class="slide-nav">
+<button class="back secondary">Previous</button>
+<button class="next">Next scenario</button>
+</div>
+</article>
+<article class="slide-box" hidden>
+<div class="slide-top">Scenario 3 of 4</div>
+<h3 tabindex="-1">Advice takes over</h3>
+<blockquote>Student: “I keep missing my evening study blocks because I am tired after work.”</blockquote>
+<p class="coach">
+<strong>Peer Navigator: </strong>“You need to wake up an hour earlier, put your phone in another room, and study before breakfast. That is what worked for me.”</p>
+<p class="hint">Invite the student to explore options that fit their circumstances.</p>
+<label for="answer3">Rewrite the Peer Navigator’s response.</label>
+<textarea id="answer3">
+</textarea>
+<div class="slide-nav">
+<button class="back secondary">Previous</button>
+<button class="next">Next scenario</button>
+</div>
+</article>
+<article class="slide-box" hidden>
+<div class="slide-top">Scenario 4 of 4</div>
+<h3 tabindex="-1">The goal conversation is rushed</h3>
+<blockquote>Student: “I want to get through more material and stay on track next week.”</blockquote>
+<p class="coach">
+<strong>Peer Navigator: </strong>“Great goal! Just keep at it. We are out of time, so I will see you next week.”</p>
+<p class="hint">Write a response that opens a focused goal-setting conversation. Consider how you would protect time for it.</p>
+<label for="answer4">Rewrite the Peer Navigator’s response.</label>
+<textarea id="answer4">
+</textarea>
+<div class="slide-nav">
+<button class="back secondary">Previous</button>
+</div>
+</article>
+<div class="action-row">
+<button id="download" data-filename="KeepACoachingMindset.docx">Download Responses (.docx)</button>
+</div>
+<p class="status" id="download-status" role="status">
+</p>
+</div>
+</section>
+</div>
+<footer>Peer Navigator Development Program · Foundational Level</footer>
+</main>
+<script>
+// Build an offline Word document using uncompressed ZIP entries.
+function wordFile(title, name, answers) {
+  const xml = str => str.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  function paragraph(text, size=23, color='152A43', bold=false) {
+    return '<w:p><w:pPr>'+(bold?'<w:keepNext/>':'')+'<w:spacing w:before="'+(bold?160:20)+'" w:after="110"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>'+(bold?'<w:b/>':'')+'<w:color w:val="'+color+'"/><w:sz w:val="'+size+'"/></w:rPr><w:t xml:space="preserve">'+xml(text)+'</w:t></w:r></w:p>';
+  }
+  let body=paragraph('SETTING GOALS AND ACCOUNTABILITY PLANNING',20,'0063BC',true)+paragraph(title,36,'002855',true)+paragraph(name+'   |   '+new Date().toLocaleDateString('en-US'));
+  answers.forEach(([q,a],i)=>{
+    body+=paragraph((i+1)+'. '+q,24,'002855',true);
+    for(const line of a.split(/\r?\n/)) body+=paragraph(line);
+  });
+  const files={
+    '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+    '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+    'word/document.xml':'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:bottom="1080" w:left="1080" w:right="1080"/></w:sectPr></w:body></w:document>'
+  };
+  const encoder=new TextEncoder(),parts=[],directory=[];
+  const u16=n=>[n&255,(n>>>8)&255],u32=n=>[...u16(n),...u16(n>>>16)];
+  let offset=0;
+  for(const [path,content] of Object.entries(files)){
+    const file=encoder.encode(path),data=encoder.encode(content);
+    let crc=-1;
+    for(const byte of data){
+      crc^=byte;
+      for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    }
+    const fields=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(data.length),...u32(data.length),...u16(file.length),0,0];
+    const header=new Uint8Array([80,75,3,4,...fields,...file]);
+    directory.push(80,75,1,2,20,0,...fields,...Array(10).fill(0),...u32(offset),...file);
+    parts.push(header,data);
+    offset+=header.length+data.length;
+  }
+  const count=Object.keys(files).length;
+  parts.push(new Uint8Array([...directory,80,75,5,6,0,0,0,0,...u16(count),...u16(count),...u32(directory.length),...u32(offset),0,0]));
+  return new Blob(parts,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+const panels=[...document.querySelectorAll('.slide-box')];
+const author=document.querySelector('#author'),statusLine=document.querySelector('#download-status');
+const fields=panels.map(p=>p.querySelector('textarea'));
+const key='goals-v1-'+document.title;
+try{
+ const values=JSON.parse(sessionStorage.getItem(key));
+ if(values?.length===fields.length+1)[author,...fields].forEach((f,i)=>f.value=values[i]);
+}catch{}
+document.addEventListener('input',()=>{
+ statusLine.textContent='';
+ try{sessionStorage.setItem(key,JSON.stringify([author,...fields].map(f=>f.value)))}catch{}
+});
+function show(index){
+ panels.forEach((panel,i)=>panel.hidden=i!==index);
+ panels[index].querySelector('h3').focus();
+ statusLine.textContent='';
+}
+panels.forEach((panel,i)=>{
+ const back=panel.querySelector('.back'),next=panel.querySelector('.next');
+ if(back)back.onclick=()=>show(i-1);
+ if(next)next.onclick=()=>show(i+1);
+});
+document.querySelector('#download').onclick=()=>{
+ if(!author.value.trim()){author.focus();statusLine.textContent='Enter your name before downloading.';return}
+ const missing=fields.findIndex(f=>!f.value.trim());
+ if(missing!==-1){
+  show(missing);fields[missing].focus();
+  statusLine.textContent='Complete scenario '+(missing+1)+' before downloading.';return
+ }
+ const answers=panels.map((panel,i)=>[
+   [...panel.querySelectorAll('h3,blockquote,.coach,.hint')].map(e=>e.textContent).join(' — '),
+   fields[i].value.trim()
+ ]);
+ const file=wordFile(document.querySelector('h1').textContent,author.value.trim(),answers);
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(file);
+ link.download=document.querySelector('#download').dataset.filename;
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ statusLine.textContent='Look for '+link.download+' in your downloads. Upload it on the next Canvas assignment page.';
+};
+
+</script><script>
+(function () {
+  let lastHeight = 0;
+
+  function resizeIframe() {
+    const content = document.querySelector("main");
+
+    if (!content) return;
+
+    const height = Math.ceil(
+      content.getBoundingClientRect().height
+    ) + 10;
+
+    if (Math.abs(height - lastHeight) > 2) {
+      lastHeight = height;
+
+      window.parent.postMessage({
+        subject: "lti.frameResize",
+        height: height
+      }, "*");
+    }
+  }
+
+  window.addEventListener("load", resizeIframe);
+  window.addEventListener("resize", resizeIframe);
+
+  const observer = new ResizeObserver(resizeIframe);
+  observer.observe(document.querySelector("main"));
+
+  if (document.fonts) {
+    document.fonts.ready.then(resizeIframe);
+  }
+
+  resizeIframe();
+})();
+</script></body></html>
