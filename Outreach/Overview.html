@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outreach | Overview</title>
+
+  <style>
+    :root {
+      --navy-dark: #001731;
+      --navy: #002855;
+      --light-blue: #EEF6F9;
+      --light-gray: #F1F1F1;
+      --gray: #A7A7A7;
+      --blue: #0070F0;
+      --sky-blue: #46B1EF;
+      --green: #97E142;
+      --white: #FFFFFF;
+      --error: #B3261E;
+      --warning: #8A5400;
+      --shadow: 0 8px 24px rgba(0, 23, 49, 0.10);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light-blue);
+      color: var(--navy-dark);
+      line-height: 1.55;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    video:focus-visible,
+    .drop-zone:focus-visible,
+    .resource-chip:focus-visible {
+      outline: 4px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    .section {
+      padding: 70px 40px;
+    }
+
+    .section-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-light {
+      background: var(--light-blue);
+    }
+
+    .section-gray {
+      background: var(--light-gray);
+    }
+
+    .section-navy {
+      background: var(--navy-dark);
+      color: var(--white);
+    }
+
+    .big-heading {
+      margin: 0 0 22px;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: 0.98;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.04em;
+    }
+
+    .section-navy .big-heading {
+      color: var(--white);
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .step-label {
+      color: var(--blue);
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      max-width: 900px;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: #526474;
+    }
+
+    .success-text {
+      color: #2A6900;
+      font-weight: 700;
+    }
+
+    .error-text {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .primary-button,
+    .secondary-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 22px;
+      font-weight: 800;
+    }
+
+    .primary-button {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .primary-button:hover {
+      background: var(--navy);
+    }
+
+    .primary-button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .secondary-button {
+      background: var(--light-gray);
+      color: var(--navy);
+      border: 2px solid #B8CDDC;
+    }
+
+    .secondary-button:hover {
+      background: #E1EBF2;
+    }
+
+    .wide-button {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================== */
+
+    #start {
+      padding-top: 55px;
+      padding-bottom: 55px;
+    }
+
+    .hero-title {
+      width: 100%;
+      max-width: none;
+      margin: 0 0 24px;
+    }
+
+    .hero-copy {
+      max-width: 820px;
+      margin: 0 0 30px;
+      font-size: 1.12rem;
+      color: #D8ECF6;
+    }
+
+    /* =========================================================
+       OBJECTIVES
+    ========================================================== */
+
+    .objectives-intro {
+      margin: 0 0 30px;
+      font-size: 1.05rem;
+    }
+
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .objective-card {
+      background: var(--white);
+      border: 1px solid rgba(0, 40, 85, 0.15);
+      border-top: 5px solid var(--sky-blue);
+      border-radius: 14px;
+      padding: 25px;
+      min-height: 135px;
+      box-shadow: var(--shadow);
+    }
+
+    .objective-card strong {
+      color: var(--navy);
+    }
+
+    /* =========================================================
+       WHAT YOU'LL DO
+    ========================================================== */
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .activity-card {
+      background: var(--white);
+      border-radius: 15px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--sky-blue);
+    }
+
+    .activity-number {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: var(--navy-dark);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .activity-card h3 {
+      color: var(--navy);
+      margin: 0 0 10px;
+    }
+
+    @media (max-width: 800px) {
+      .section {
+        padding: 50px 20px;
+      }
+
+      .objectives-grid {
+        grid-template-columns: 1fr;
+      }
+
+}
+    @media (max-width: 600px) {
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+      }
+
+      .audio-progress-label {
+        display: grid;
+        gap: 4px;
+      }
+
+      .audio-screen-header,
+      .audio-question-body,
+      .audio-nav {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .audio-nav button {
+        width: 100%;
+      }
+
+      .audio-nav .nav-spacer {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+ @media(max-width:800px){.activity-grid{grid-template-columns:1fr}.big-heading{font-size:2.25rem}}
+ .section{padding-block:clamp(24px,4vw,48px)} .hero-copy{margin-bottom:0}
+ fieldset{min-width:0} .audio-nav{flex-wrap:wrap} .section-heading{overflow-wrap:anywhere}
+ </style></head><body><main>  <section class="section section-navy" id="start">
+    <div class="section-inner">
+
+      <h1 class="big-heading hero-title">
+        Outreach
+      </h1>
+
+      <p class="hero-copy">
+        Build outreach conversations that feel supportive, curious, and useful.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LEARNING OBJECTIVES
+  ========================================================== -->
+
+  <section
+    class="section section-light"
+    id="learning-objectives"
+  >
+    <div class="section-inner">
+
+      <h2 class="big-heading">
+        Learning Objectives
+      </h2>
+
+      <p class="objectives-intro">
+        Throughout this learning path, you should be able to:
+      </p>
+
+      <div class="objectives-grid">
+
+        <div class="objective-card">
+          Explain the purpose and mindset of outreach calling and how it differs
+          from “cold calls.”
+        </div>
+
+        <div class="objective-card">
+          Identify characteristics of an effective, student-centered outreach
+          conversation.
+        </div>
+
+        <div class="objective-card">
+          Apply bite-sized coaching techniques to explore a student’s needs and
+          provide appropriate support.
+        </div>
+
+        <div class="objective-card">
+          Select resources and support options that align with a student’s
+          identified needs.
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       WHAT YOU'LL DO
+  ========================================================== -->
+
+  <section class="section section-gray">
+    <div class="section-inner">
+
+      <h2 class="section-heading">
+        What You'll Do
+      </h2>
+
+      <p class="lead">
+Work through the three steps in order in Canvas.
+      </p>
+
+      <div class="activity-grid">
+
+        <div class="activity-card">
+          <span class="activity-number">1</span>
+          <h3>Mindset of Outreach</h3>
+          <p>
+            Watch the overview video about support-focused outreach and
+            bite-sized coaching.
+          </p>
+        </div>
+
+        <div class="activity-card">
+          <span class="activity-number">2</span>
+          <h3>What Did You Hear?</h3>
+          <p>
+            Watch real outreach examples and identify the coaching moves
+            demonstrated in each call.
+ Upload your responses on the following assignment page.
+          </p>
+        </div>
+
+        <div class="activity-card">
+          <span class="activity-number">3</span>
+          <h3>Resource Matching Vs. Resource Dumping</h3>
+          <p>
+            Match student needs to the support that most directly addresses
+            what the student shared.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+ 
+<script>
+(function () {
+  let lastHeight = 0;
+
+  function resizeIframe() {
+    const content = document.querySelector("main");
+
+    if (!content) return;
+
+    const height = Math.ceil(
+      content.getBoundingClientRect().height
+    ) + 10;
+
+    if (Math.abs(height - lastHeight) > 2) {
+      lastHeight = height;
+
+      window.parent.postMessage({
+        subject: "lti.frameResize",
+        height: height
+      }, "*");
+    }
+  }
+
+  window.addEventListener("load", resizeIframe);
+  window.addEventListener("resize", resizeIframe);
+
+  const observer = new ResizeObserver(resizeIframe);
+  observer.observe(document.querySelector("main"));
+
+  if (document.fonts) {
+    document.fonts.ready.then(resizeIframe);
+  }
+
+  resizeIframe();
+})();
+</script>
+   
+ </body></html>
