@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching Circle | I Do, We Do, You Do for Beginners</title>
+<style>
+:root {
+--navy: #00264b;
+--blue: #0075f5;
+--ink: #00264b;
+--line: #d3e2ea;
+}
+* {
+box-sizing: border-box;
+}
+body {
+margin: 0;
+background: #eef7fa;
+color: var(--ink);
+font: 18px/1.65 Arial, Helvetica, sans-serif;
+}
+header {
+max-width: 1440px;
+margin: 0 auto;
+padding: 48px;
+background: #00182f;
+color: white;
+}
+h1 {
+margin: 12px 0;
+font-size: clamp(2.8rem, 6.5vw, 6rem);
+font-weight: 800;
+line-height: 1.15;
+}
+h2 {
+color: var(--blue);
+font-size: clamp(2rem, 4.5vw, 4rem);
+font-weight: 800;
+line-height: 1.3;
+}
+h3 {
+color: var(--navy);
+font-size: 1.5rem;
+line-height: 1.3;
+}
+.wrap {
+max-width: 1440px;
+margin: auto;
+padding: 0 48px;
+}
+section {
+padding: 64px 0;
+scroll-margin-top: 20px;
+}
+.grid {
+display: grid;
+grid-template-columns: repeat(2,minmax(0,1fr));
+gap: 22px;
+}
+.objective,
+.box {
+padding: 30px;
+background: white;
+border-top: 5px solid #3cb2f4;
+border-radius: 18px;
+box-shadow: 0 10px 30px #00182f0d;
+}
+.objective {
+display: flex;
+align-items: center;
+min-height: 140px;
+}
+.badge {
+color: var(--blue);
+font-size: clamp(1.5rem, 4vw, 3.4rem);
+font-weight: 700;
+letter-spacing: .02em;
+text-transform: uppercase;
+}
+header .badge {
+color: #b7d9ec;
+font-size: .9rem;
+}
+.duration {
+display: flex;
+align-items: center;
+gap: 50px;
+margin: 30px 0;
+padding: 24px 30px;
+background: #172f46;
+color: white;
+border-left: 5px solid #91e238;
+border-radius: 16px;
+}
+.duration span {
+max-width: 290px;
+}
+.start-card {
+padding: 30px;
+background: white;
+color: var(--navy);
+border-radius: 18px;
+}
+label {
+display: block;
+margin: 18px 0 6px;
+font-weight: 650;
+}
+.start-card label {
+margin: 0 0 18px;
+}
+input,
+textarea,
+select {
+width: 100%;
+padding: 10px;
+background: white;
+color: var(--ink);
+border: 1px solid #91aab8;
+border-radius: 7px;
+font: inherit;
+}
+textarea {
+min-height: 110px;
+}
+input[type="radio"] {
+width: auto;
+margin-right: 10px;
+}
+button {
+display: inline-block;
+margin: 12px 8px 0 0;
+padding: 12px 20px;
+background: var(--blue);
+color: white;
+border: 0;
+border-radius: 8px;
+font: inherit;
+font-weight: 650;
+cursor: pointer;
+}
+button:disabled {
+opacity: .6;
+cursor: wait;
+}
+:focus-visible {
+outline: 3px solid #ce8f05;
+outline-offset: 3px;
+}
+.name-row {
+display: flex;
+}
+.name-row input {
+min-width: 0;
+border-radius: 9px 0 0 9px;
+}
+.name-row button {
+margin: 0;
+border-radius: 0 9px 9px 0;
+}
+.status {
+min-height: 30px;
+padding: 10px 0;
+font-size: 1rem;
+}
+details {
+padding: 16px 0;
+border-top: 1px solid var(--line);
+}
+summary {
+font-weight: 700;
+cursor: pointer;
+}
+blockquote {
+margin: 16px 0;
+padding: 18px;
+background: white;
+border-left: 4px solid var(--blue);
+}
+#circle {
+padding-bottom: 80px;
+}
+@media (max-width: 700px) {
+header {
+padding: 28px 20px;
+}
+.wrap {
+padding: 0 20px;
+}
+section {
+padding: 40px 0;
+}
+.grid {
+grid-template-columns: 1fr;
+}
+.duration {
+display: block;
+padding: 22px;
+}
+.duration strong {
+display: block;
+margin-top: 12px;
+}
+.start-card {
+padding: 22px;
+}
+.name-row {
+flex-wrap: wrap;
+gap: 10px;
+}
+.name-row input,
+.name-row button {
+border-radius: 8px;
+}
+.objective {
+min-height: 0;
+padding: 22px;
+}
+}
+
+main{display:flow-root;overflow-wrap:anywhere}
+section{padding-block:clamp(26px,4vw,48px)}
+section>h1,section>h2{font-size:clamp(2rem,4.5vw,3.5rem);margin:6px 0 22px;color:var(--navy)}
+.badge{font-size:1.1rem;color:#005db7}
+h3:first-child,.box p:first-child{margin-top:0}
+.next{margin:28px 0 0;padding:18px 22px;background:white;border-left:5px solid var(--blue);border-radius:6px}
+.next strong{display:block}
+.requirements{display:grid;gap:16px}
+.requirements article{background:white;padding:24px 28px;display:grid;grid-template-columns:26% 1fr;align-items:center;gap:22px;border-radius:16px;box-shadow:0 8px 24px #00182f0d}
+.requirements h3{font-size:1.15rem;margin:0}
+.requirements p,.status{margin:0}
+button{background:#005ebc;max-width:100%}
+#circle form{margin-top:28px}
+#circle label{margin-top:0}
+.name-row input{flex:1}
+.name-row button{flex-shrink:0}
+@media(max-width:700px){
+.requirements article{grid-template-columns:1fr;gap:6px;padding:20px}
+.name-row input{flex-basis:100%}
+.box{padding:20px}
+header h1{font-size:2.4rem}
+ol,ul{padding-left:1.35em}
+}
+</style></head><body><main>
+<div class="wrap"><section id="circle">
+<div class="badge">STEP FOUR</div>
+<h1>Coaching Circle</h1>
+<p>
+Practice a complete I Do, We Do, You Do sequence in a supportive
+setting. Request your Coaching Circle by clicking on the request button below.
+</p>
+<h3>What to expect</h3>
+<ul>
+<li>
+<strong>Three participants:</strong> two coaches currently
+completing this learning path and either a Senior Peer
+Navigator or the development program supervisor.
+</li>
+<li>
+<strong>Three rotating responsibilities:</strong> coach,
+student, and observer. Each person takes each role once.
+</li>
+<li>
+<strong>Short practice:</strong> each coaching session lasts
+about 10 minutes. After each session, share brief feedback
+and rotate roles.
+</li>
+<li>
+<strong>Materials are provided:</strong> scenarios, course
+material, and selected study strategies will be supplied
+during the meeting. All coaching circles will use general
+education courses.
+</li>
+<li>
+<strong>Your focus:</strong> model the strategy, guide
+practice without taking over, make a clear transition,
+and give the student an opportunity to use the strategy
+independently.
+</li>
+</ul>
+<form class="box" data-key="circleRequest">
+<label for="fullName">First and last name</label>
+<div class="name-row"><input id="fullName" autocomplete="name" placeholder="First and last name" maxlength="160" required>
+<button type="submit">Request Coaching Circle</button></div>
+<p class="status" role="status"></p></form></section></div></main>
+<script>
+const form=document.querySelector('form');
+const input=form.querySelector('input'), button=form.querySelector('button');
+const statusLine=form.querySelector('[role="status"]');
+let lastPayload;
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(button.disabled)return;
+  const [firstName,...rest]=input.value.trim().split(/\s+/);
+  const lastName=rest.join(' ');
+  if(!firstName||!lastName){
+    statusLine.textContent='Please enter both your first and last name.';
+    input.focus();
+    return;
+  }
+  const fullName=firstName+' '+lastName;
+  if(lastPayload?.firstName!==firstName||lastPayload?.lastName!==lastName){
+    lastPayload={
+      schemaVersion:1,
+      submissionId:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2),
+      submittedAt:new Date().toISOString(),
+      learningPath:'I Do, We Do, You Do',
+      activity:'Request Coaching Circle',
+      firstName,lastName,responses:{}
+    };
+  }
+  button.disabled=true;
+  input.readOnly=true;
+  statusLine.textContent='Sending…';
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch('https://idowedoyoudoforbeginners-coachingcirclerequest.breanna-evenson.workers.dev/',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(lastPayload),signal:controller.signal
+    });
+    if(!response.ok||(await response.json()).success!==true)throw Error();
+    statusLine.textContent='Your Coaching Circle request was sent. The development team will coordinate the meeting.';
+    button.textContent='Request sent';
+  }catch{
+    statusLine.textContent='We couldn’t confirm your submission. Try again or contact the development program supervisor.';
+    button.disabled=false;
+    input.readOnly=false;
+  }finally{clearTimeout(timeout)}
+});
+</script>
+<script>
+(function () {
+  let lastHeight = 0;
+
+  function resizeIframe() {
+    const content = document.querySelector("main");
+
+    if (!content) return;
+
+    const height = Math.ceil(
+      content.getBoundingClientRect().height
+    ) + 10;
+
+    if (Math.abs(height - lastHeight) > 2) {
+      lastHeight = height;
+
+      window.parent.postMessage({
+        subject: "lti.frameResize",
+        height: height
+      }, "*");
+    }
+  }
+
+  window.addEventListener("load", resizeIframe);
+  window.addEventListener("resize", resizeIframe);
+
+  const observer = new ResizeObserver(resizeIframe);
+  observer.observe(document.querySelector("main"));
+
+  if (document.fonts) {
+    document.fonts.ready.then(resizeIframe);
+  }
+
+  resizeIframe();
+})();
+</script>
+</body></html>
