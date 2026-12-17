@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make Time for Moving Forward | Setting Goals and Accountability Planning</title>
+<style>:root{--navy:#002855;--deep:#001731;--blue:#0070f0;--sky:#46b1ef;--lime:#97e142;--bg:#eef6f9;--ink:#18334e;--muted:#526779;--line:#cedee8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:17px/1.65 Arial,Helvetica,sans-serif;color:var(--ink)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 20px;background:var(--blue);color:white;font-weight:bold}
+button:disabled{cursor:not-allowed;background:#e0e7ec;color:#526779}
+button.secondary{background:white;color:var(--navy);border:1px solid #a8bfd0}
+a{color:#0062cd}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #277bbc;outline-offset:4px}
+.hero{background:linear-gradient(115deg,var(--deep),var(--navy));color:white;padding:54px 24px 44px;border-bottom:7px solid var(--lime)}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:2px}
+.badge{display:inline-block;background:var(--lime);color:var(--deep);border-radius:30px;padding:5px 15px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(32px,4vw,49px);line-height:1.12;max-width:850px;margin:20px 0}
+h2{line-height:1.2;font-size:29px;margin:7px 0 15px}
+h3{font-size:21px;line-height:1.35;color:var(--navy);margin:20px 0 9px}
+p{margin:10px 0 18px}
+.hero p{max-width:790px;color:#e1edf6}
+.meta{margin-top:25px;font-weight:bold}
+.container{max-width:1100px;margin:30px auto 70px;padding:0 22px}
+.card{background:white;border:1px solid #dce6ed;border-radius:16px;padding:28px;box-shadow:0 5px 18px #00285508}
+.intro{margin-bottom:26px}
+.objectives{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:0;list-style:none;}
+.objectives li{font-size:21px;line-height:1.55;padding:17px 18px;border-left:4px solid var(--sky);background:#f5f9fc;border-radius:6px;}
+.objectives li:last-child{grid-column:1/-1;text-align:center}
+label{display:block;font-weight:bold;margin:12px 0 7px}
+input,textarea{width:100%;border:1px solid #9cb4c5;border-radius:8px;padding:12px;color:var(--ink);background:white}
+textarea{min-height:175px;resize:vertical}
+.name-row{display:flex;gap:12px;align-items:end}
+.name-row>div{flex:1}
+.small{font-size:14px;color:var(--muted)}
+.status{min-height:24px;font-size:14px;color:#315766;margin:8px 0 0}
+.progress-track{height:9px;border-radius:20px;background:#dce7ee;overflow:hidden;margin:12px 0}
+.progress-track span{display:block;height:100%;width:0;background:#4c9e24}
+.roadmap{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.roadmap a{font-size:13px;text-decoration:none;border:1px solid #cbdce8;padding:5px 10px;border-radius:20px;background:white}
+.step{margin-top:48px;scroll-margin-top:24px}
+.step-head{display:flex;gap:20px;align-items:center;background:var(--navy);color:white;padding:24px 28px;border-top:5px solid var(--lime);border-radius:14px 14px 0 0}
+.step-head h1{margin:4px 0;font-size:28px}
+.number{font-size:34px;font-weight:bold;line-height:1;border:1px solid #6c9abf;border-radius:12px;padding:17px;flex-shrink:0}
+.step-head .eyebrow{color:#c7e7fc;font-size:11px}
+.step-body{border-radius:0 0 16px 16px;border:1px solid #cbdce8;border-top:0;background:white;padding:30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.video-shell{background:#f0f6fa;border:1px solid #c2d7e6;border-radius:12px;overflow:hidden;margin:16px 0 25px}
+.placeholder{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(130deg,#002855,#133f66);color:white;text-align:center;padding:24px}
+.play-icon{width:52px;height:52px;border-radius:50%;border:1px solid #83b5d6;display:grid;place-items:center;margin-bottom:13px;color:var(--lime);font-size:23px}
+.placeholder strong{font-size:20px}
+.placeholder span:last-child{font-size:14px;color:#cce1f0}
+.video-caption{padding:14px 18px}
+.video-caption p{margin:0}
+.video-shell iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#001731}
+.video-controls{padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.video-controls button.done{background:#4c762d}
+.video-caption{padding:12px 16px}
+.callout{background:#eef7ff;border-left:4px solid var(--blue);padding:18px 22px;border-radius:6px;margin:24px 0}
+.callout p:last-child{margin-bottom:0}
+.compare{padding:18px 22px;background:#f5f8fa;border-top:3px solid #8ba2b5;border-radius:8px}
+.compare.good{border-top-color:#75b531}
+.compare h3{margin-top:0}
+.reading{margin-top:28px;border-top:1px solid var(--line);padding-top:22px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:22px 0}
+th{background:var(--navy);color:white;text-align:left}
+th,td{padding:13px 16px;border-bottom:1px solid #d7e4ed}
+tbody th{background:transparent;color:var(--navy)}
+tbody tr:nth-child(even){background:#f1f7fa}
+tfoot{font-weight:bold;background:#e7f3fa}
+.table-scroll{overflow-x:auto}
+.slide-box{margin-top:24px;border:1px solid #c3d9e9;border-radius:12px;padding:25px;background:#f8fbfe}
+.slide-top{display:flex;justify-content:space-between;gap:15px;color:#35607e;font-size:13px;font-weight:bold}
+.slide-box blockquote{margin:17px 0;padding:18px 21px;background:white;border-left:4px solid var(--sky);font-size:19px;line-height:1.6}
+.slide-box h3{margin-top:14px}
+.slide-nav{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:17px}
+.dots{display:flex;gap:7px}
+.dot{height:8px;width:8px;border-radius:50%;background:#bfcfdb}
+.dot.active{background:var(--blue)}
+.dot.answered{background:#548b2e}
+.action-row{margin-top:23px;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.reading ol li{margin:14px 0}
+.reading ol{padding-left:25px}
+.finish{background:#f0f8e9;border-left:4px solid #68a12d;padding:22px;border-radius:8px;margin-top:25px}
+footer{text-align:center;padding:25px;background:var(--deep);color:#cddce8;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:650px){.grid,.objectives{grid-template-columns:1fr}
+.objectives li:last-child{grid-column:auto}
+.hero{padding:34px 22px}
+.card,.step-body{padding:21px}
+.step-head{padding:21px 17px;gap:12px}
+.number{font-size:25px;padding:12px}
+.step-head h1{font-size:23px}
+.name-row{display:block}
+.name-row button{margin-top:12px}
+.slide-box{padding:17px}
+.dots{display:none}
+th,td{padding:10px}
+.container{padding:0 14px}
+.step{margin-top:36px}
+}
+
+main{display:flow-root;overflow-wrap:anywhere}
+.container{margin:24px auto}.step{margin:0}
+button{background:#005fc2}
+.requirement{display:grid;grid-template-columns:26% 1fr;gap:20px;align-items:center;margin-bottom:14px}
+.requirement h3,.requirement p{margin:0}
+.status{font-size:16px}
+.slide-nav{flex-wrap:wrap}
+.slide-box h3:focus{outline:none}
+@media(max-width:700px){.requirement{grid-template-columns:1fr;gap:8px}.slide-nav button{padding:9px 12px}.step-body{padding:16px}.grid{grid-template-columns:1fr}.number{padding:10px}.step-head h1{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<div class="container">
+<section class="step" id="step2">
+<header class="step-head">
+<div class="number">02</div>
+<div>
+<div class="eyebrow">Read and apply</div>
+<h1>Make Time for Moving Forward</h1>
+</div>
+</header>
+<div class="step-body">
+<p>Sometimes Moving Forward is rushed because the earlier conversation uses all the available time. Instruction and practice can feel so productive that it is easy to keep going—until only a quick goodbye remains.</p>
+<p>Plan for goal setting from the start. The timing below is a recommended guide for pacing AFFIRM, not a rule for ending every section at an exact minute. Respond to the student’s needs while keeping enough space for them to decide how they will use what they learned.</p>
+<div class="table-scroll">
+<table>
+<caption class="small">Recommended AFFIRM timing for appointments and live events</caption>
+<thead>
+<tr>
+<th scope="col">AFFIRM section</th>
+<th scope="col">Appointment</th>
+<th scope="col">Live event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Achievement Orientation</th>
+<td>2 minutes</td>
+<td>5 minutes</td>
+</tr>
+<tr>
+<th scope="row">Frame the Session</th>
+<td>4 minutes</td>
+<td>8 minutes</td>
+</tr>
+<tr>
+<th scope="row">Focus on the Strategy</th>
+<td>6 minutes</td>
+<td>10 minutes</td>
+</tr>
+<tr>
+<th scope="row">Intentional Practice</th>
+<td>9 minutes</td>
+<td>25 minutes</td>
+</tr>
+<tr>
+<th scope="row">Review and Restate</th>
+<td>4 minutes</td>
+<td>7 minutes</td>
+</tr>
+<tr>
+<th scope="row">Moving Forward</th>
+<td>
+<strong>5 minutes</strong>
+</td>
+<td>
+<strong>5 minutes</strong>
+</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td>Total</td>
+<td>30 minutes</td>
+<td>60 minutes</td>
+</tr>
+</tfoot>
+</table>
+</div>
+<h3>Use time as a cue</h3>
+<p>You do not need to let the clock take over your thoughts. Checking the time between sections of AFFIRM can help you decide whether to narrow an example, finish the current practice attempt, or move into reflection. As you approach the final five minutes, transition intentionally into Moving Forward.</p>
+<div class="callout">
+<strong>A transition you could use</strong>
+<p>“You’ve identified what helped during that practice. We have about five minutes left, and I want to use that time to talk about how you’d like to carry this into your studying. What would be a meaningful next step for you?”</p>
+</div>
+<p>In live events, preserve time for every student to identify a next step. Give a short period for individual thinking or writing, then invite a few students to share. Students can still create meaningful goals when there is not time to hear every plan aloud.</p>
+<p>The priority is an intentional, unhurried goal-setting conversation. Be flexible with the earlier sections while protecting this opportunity for the student to plan.</p>
+</div>
+</section>
+</div>
+<footer>Peer Navigator Development Program · Foundational Level</footer>
+</main>
+<script>
+(function () {
+  let lastHeight = 0;
+
+  function resizeIframe() {
+    const content = document.querySelector("main");
+
+    if (!content) return;
+
+    const height = Math.ceil(
+      content.getBoundingClientRect().height
+    ) + 10;
+
+    if (Math.abs(height - lastHeight) > 2) {
+      lastHeight = height;
+
+      window.parent.postMessage({
+        subject: "lti.frameResize",
+        height: height
+      }, "*");
+    }
+  }
+
+  window.addEventListener("load", resizeIframe);
+  window.addEventListener("resize", resizeIframe);
+
+  const observer = new ResizeObserver(resizeIframe);
+  observer.observe(document.querySelector("main"));
+
+  if (document.fonts) {
+    document.fonts.ready.then(resizeIframe);
+  }
+
+  resizeIframe();
+})();
+</script></body></html>
