@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outreach | Resource Matching Vs. Resource Dumping</title>
+
+  <style>
+    :root {
+      --navy-dark: #001731;
+      --navy: #002855;
+      --light-blue: #EEF6F9;
+      --light-gray: #F1F1F1;
+      --gray: #A7A7A7;
+      --blue: #0070F0;
+      --sky-blue: #46B1EF;
+      --green: #97E142;
+      --white: #FFFFFF;
+      --error: #B3261E;
+      --warning: #8A5400;
+      --shadow: 0 8px 24px rgba(0, 23, 49, 0.10);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light-blue);
+      color: var(--navy-dark);
+      line-height: 1.55;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    video:focus-visible,
+    .drop-zone:focus-visible,
+    .resource-chip:focus-visible {
+      outline: 4px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    .section {
+      padding: 70px 40px;
+    }
+
+    .section-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-light {
+      background: var(--light-blue);
+    }
+
+    .section-gray {
+      background: var(--light-gray);
+    }
+
+    .section-navy {
+      background: var(--navy-dark);
+      color: var(--white);
+    }
+
+    .big-heading {
+      margin: 0 0 22px;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: 0.98;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.04em;
+    }
+
+    .section-navy .big-heading {
+      color: var(--white);
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .step-label {
+      color: var(--blue);
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      max-width: 900px;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: #526474;
+    }
+
+    .success-text {
+      color: #2A6900;
+      font-weight: 700;
+    }
+
+    .error-text {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .primary-button,
+    .secondary-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 22px;
+      font-weight: 800;
+    }
+
+    .primary-button {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .primary-button:hover {
+      background: var(--navy);
+    }
+
+    .primary-button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .secondary-button {
+      background: var(--light-gray);
+      color: var(--navy);
+      border: 2px solid #B8CDDC;
+    }
+
+    .secondary-button:hover {
+      background: #E1EBF2;
+    }
+
+    .wide-button {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* =========================================================
+       RESOURCE MATCHING READING
+    ========================================================== */
+
+    .reading-card {
+      background: var(--white);
+      border-left: 6px solid var(--sky-blue);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+
+    .reading-card h3 {
+      margin-top: 0;
+      color: var(--navy);
+      font-size: 1.6rem;
+    }
+
+    .reading-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 800px) {
+      .section {
+        padding: 50px 20px;
+      }
+
+      .objectives-grid {
+        grid-template-columns: 1fr;
+      }
+
+}
+    @media (max-width: 600px) {
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+      }
+
+      .audio-progress-label {
+        display: grid;
+        gap: 4px;
+      }
+
+      .audio-screen-header,
+      .audio-question-body,
+      .audio-nav {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .audio-nav button {
+        width: 100%;
+      }
+
+      .audio-nav .nav-spacer {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+ @media(max-width:800px){.activity-grid{grid-template-columns:1fr}.big-heading{font-size:2.25rem}}
+ .section{padding-block:clamp(24px,4vw,48px)} .hero-copy{margin-bottom:0}
+ fieldset{min-width:0} .audio-nav{flex-wrap:wrap} .section-heading{overflow-wrap:anywhere}
+ </style></head><body><main>  <section
+    class="section section-white"
+    id="step-three"
+  >
+    <div class="section-inner">
+
+      <p class="step-label">
+        Step Three
+      </p>
+
+      <h1 class="section-heading">
+Resource Matching Vs. Resource Dumping      </h1>
+
+<div class="reading-card">            <p>
+              When we connect students to resources, the goal is to recommend
+              the <strong>right support for what the student actually
+              needs</strong>. It can be easy to fall back on a familiar
+              “go-to” resource, especially when we know that resource is
+              helpful. But a resource that works well for one student may not
+              address the challenge another student is experiencing.
+            </p>
+
+            <p>
+              Strong outreach requires us to listen closely to what the
+              student is telling us before deciding what to recommend. A
+              student who is confused by a specific course concept may need a
+              Course Instructor resource, while a student who understands the
+              content but is struggling with how to study it may benefit more
+              from Peer Coaching. The more clearly we understand the need, the
+              more intentionally we can match the student to the support that
+              is most likely to help.
+            </p>
+
+            <p>
+              Matching resources thoughtfully also helps prevent
+              <strong>resource dumping</strong> — giving a student several
+              links, services, or suggestions all at once in hopes that
+              something will be useful. More information is not always more
+              helpful. Too many options can feel overwhelming and may make it
+              less likely that the student uses any of them. Instead, focus on
+              one or two resources that directly connect to what the student
+              shared, briefly explain <strong>why</strong> you think they could
+              help, and make the next step easy to understand.
+            </p>
+
+            <p>
+              The goal is not to tell the student about everything WGU has
+              available. The goal is to listen, identify the need, and connect
+              the student with support that makes sense for them.
+            </p>
+
+          </div>
+</div></section></main>
+ 
+ <script>
+(function () {
+  let lastHeight = 0;
+
+  function resizeIframe() {
+    const content = document.querySelector("main");
+
+    if (!content) return;
+
+    const height = Math.ceil(
+      content.getBoundingClientRect().height
+    ) + 10;
+
+    if (Math.abs(height - lastHeight) > 2) {
+      lastHeight = height;
+
+      window.parent.postMessage({
+        subject: "lti.frameResize",
+        height: height
+      }, "*");
+    }
+  }
+
+  window.addEventListener("load", resizeIframe);
+  window.addEventListener("resize", resizeIframe);
+
+  const observer = new ResizeObserver(resizeIframe);
+  observer.observe(document.querySelector("main"));
+
+  if (document.fonts) {
+    document.fonts.ready.then(resizeIframe);
+  }
+
+  resizeIframe();
+})();
+</script>
+ 
+ </body></html>
