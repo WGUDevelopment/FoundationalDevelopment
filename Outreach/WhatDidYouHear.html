@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outreach | What Did You Hear?</title>
+
+  <style>
+    :root {
+      --navy-dark: #001731;
+      --navy: #002855;
+      --light-blue: #EEF6F9;
+      --light-gray: #F1F1F1;
+      --gray: #A7A7A7;
+      --blue: #0070F0;
+      --sky-blue: #46B1EF;
+      --green: #97E142;
+      --white: #FFFFFF;
+      --error: #B3261E;
+      --warning: #8A5400;
+      --shadow: 0 8px 24px rgba(0, 23, 49, 0.10);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light-blue);
+      color: var(--navy-dark);
+      line-height: 1.55;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    video:focus-visible,
+    .drop-zone:focus-visible,
+    .resource-chip:focus-visible {
+      outline: 4px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    .section {
+      padding: 70px 40px;
+    }
+
+    .section-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-light {
+      background: var(--light-blue);
+    }
+
+    .section-gray {
+      background: var(--light-gray);
+    }
+
+    .section-navy {
+      background: var(--navy-dark);
+      color: var(--white);
+    }
+
+    .big-heading {
+      margin: 0 0 22px;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: 0.98;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.04em;
+    }
+
+    .section-navy .big-heading {
+      color: var(--white);
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .step-label {
+      color: var(--blue);
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      max-width: 900px;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: #526474;
+    }
+
+    .success-text {
+      color: #2A6900;
+      font-weight: 700;
+    }
+
+    .error-text {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .primary-button,
+    .secondary-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 22px;
+      font-weight: 800;
+    }
+
+    .primary-button {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .primary-button:hover {
+      background: var(--navy);
+    }
+
+    .primary-button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .secondary-button {
+      background: var(--light-gray);
+      color: var(--navy);
+      border: 2px solid #B8CDDC;
+    }
+
+    .secondary-button:hover {
+      background: #E1EBF2;
+    }
+
+    .wide-button {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    /* =========================================================
+       SHARED STEP STYLES
+    ========================================================== */
+
+    .step-intro {
+      max-width: 950px;
+      margin-top: 25px;
+    }
+
+    .step-shell {
+      margin-top: 34px;
+    }
+
+    /* =========================================================
+       VIDEO
+    ========================================================== */
+
+    .video-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .video-wrap video,
+    .video-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #000;
+      border: 0;
+    }
+
+    /* =========================================================
+       QUIZ QUESTIONS
+    ========================================================== */
+
+    fieldset.quiz-question {
+      border: 0;
+      padding: 0;
+      margin: 0 0 30px;
+    }
+
+    fieldset.quiz-question:last-child {
+      margin-bottom: 0;
+    }
+
+    .quiz-question legend {
+      width: 100%;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.04rem;
+      margin-bottom: 13px;
+    }
+
+    .option-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .radio-option {
+      display: block;
+      position: relative;
+    }
+
+    .radio-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-option span {
+      display: block;
+      border: 2px solid #CEDAE3;
+      background: var(--white);
+      border-radius: 9px;
+      padding: 12px 14px;
+      transition:
+        border-color 0.15s ease,
+        background 0.15s ease;
+    }
+
+    .radio-option input:checked + span {
+      border-color: var(--blue);
+      background: #E9F4FF;
+    }
+
+    .radio-option input:focus-visible + span {
+      outline: 4px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .quiz-question.review-correct {
+      border-left: 5px solid var(--green);
+      padding-left: 16px;
+    }
+
+    .quiz-question.review-incorrect {
+      border-left: 5px solid #F0A23B;
+      padding-left: 16px;
+    }
+
+    .status-line {
+      min-height: 24px;
+      margin: 12px 0 0;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       CLICK-THROUGH AUDIO / VIDEO QUIZ
+    ========================================================== */
+
+    .audio-interactive {
+      margin-top: 30px;
+      background: var(--white);
+      border: 1px solid rgba(0, 40, 85, 0.12);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .audio-progress-wrap {
+      padding: 20px 24px 18px;
+      background: var(--navy-dark);
+      color: var(--white);
+      border-bottom: 5px solid var(--sky-blue);
+    }
+
+    .audio-progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 9px;
+      color: #D8ECF6;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .audio-progress-track {
+      height: 9px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #audio-progress-bar {
+      height: 100%;
+      width: 0;
+      background: var(--green);
+      border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+
+    .audio-screen {
+      display: none;
+    }
+
+    .audio-screen.active {
+      display: block;
+    }
+
+    .audio-screen-header {
+      padding: 26px 28px 10px;
+    }
+
+    .audio-screen-header .eyebrow {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .audio-screen-header h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+    }
+
+    .audio-screen .video-wrap {
+      margin-top: 14px;
+    }
+
+    .audio-question-body {
+      padding: 12px 28px 4px;
+    }
+
+    .audio-question-body fieldset.quiz-question {
+      margin-bottom: 0;
+    }
+
+    .audio-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 28px 28px;
+      flex-wrap: wrap;
+    }
+
+    .audio-nav .nav-spacer {
+      flex: 1;
+    }
+
+    .audio-nav .secondary-button {
+      border: 2px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 9px;
+      padding: 12px 20px;
+      font-weight: 800;
+    }
+
+    .audio-nav .secondary-button:hover {
+      background: var(--light-blue);
+    }
+
+    .audio-nav button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .audio-inline-status {
+      padding: 0 28px 24px;
+      min-height: 24px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 800px) {
+      .section {
+        padding: 50px 20px;
+      }
+
+      .objectives-grid {
+        grid-template-columns: 1fr;
+      }
+
+}
+    @media (max-width: 600px) {
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+      }
+
+      .audio-progress-label {
+        display: grid;
+        gap: 4px;
+      }
+
+      .audio-screen-header,
+      .audio-question-body,
+      .audio-nav {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .audio-nav button {
+        width: 100%;
+      }
+
+      .audio-nav .nav-spacer {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+ @media(max-width:800px){.activity-grid{grid-template-columns:1fr}.big-heading{font-size:2.25rem}}
+ .section{padding-block:clamp(24px,4vw,48px)} .hero-copy{margin-bottom:0}
+ fieldset{min-width:0} .audio-nav{flex-wrap:wrap} .section-heading{overflow-wrap:anywhere}
+ </style></head><body><main>  <section
+    class="section section-light"
+    id="step-two"
+  >
+    <div class="section-inner">
+
+      <p class="step-label">
+        Step Two
+      </p>
+
+      <h1 class="section-heading">
+        What Did You Hear?
+      </h1>
+
+      <p class="lead step-intro">
+        Move through this activity one screen at a time. Watch each outreach
+        example, then click Next to answer the questions connected to that
+        call. The questions focus on the coaching moves demonstrated.
+ After question 10, select <strong>Download Responses</strong>. Upload the PDF on the next Canvas assignment page. Refreshing this page clears your answers.</p>
+          <form id="audio-quiz-form">
+
+            <div class="audio-interactive">
+
+              <div class="audio-progress-wrap">
+
+                <div class="audio-progress-label">
+                  <span id="audio-progress-text">
+                    Outreach Example 1 of 4
+                  </span>
+
+                  <span id="audio-screen-count">
+                    1 of 14
+                  </span>
+                </div>
+
+                <div
+                  class="audio-progress-track"
+                  aria-hidden="true"
+                >
+                  <div id="audio-progress-bar"></div>
+                </div>
+
+              </div>
+
+              <!-- =====================================================
+                   KARI VIDEO
+              ====================================================== -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="video"
+                data-screen-label="Kari B – C722 Outreach"
+              >
+                <div class="audio-screen-header">
+                  <p class="eyebrow">
+                    Outreach Example
+                  </p>
+
+                  <h3>
+                    Kari B – C722 Outreach
+                  </h3>
+                </div>
+
+                <div class="video-wrap">
+                  <iframe
+                    class="panopto-quiz-frame"
+                    src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=499b4dcf-1a06-4d44-a944-b4bd017df8fe&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all"
+                    data-src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=499b4dcf-1a06-4d44-a944-b4bd017df8fe&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all"
+                    allowfullscreen
+                    allow="autoplay"
+                    title="Kari B - C722 Outreach"
+                    aria-label="Panopto Embedded Video Player"
+                    aria-description="Kari B - C722 Outreach"
+                  ></iframe>
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 1
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- KARI QUESTION 1 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq1"
+                data-screen-label="Question 1 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 1 of 10
+                  </p>
+
+                  <h3>
+                    Kari B – C722 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="C"
+                  >
+                    <legend>
+                      The student initially indicated that they did not really
+                      have any questions. How did the peer still uncover an
+                      opportunity to provide support?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq1"
+                          value="A"
+                        >
+                        <span>
+                          A. The peer ended the call because the student did
+                          not have a question.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq1"
+                          value="B"
+                        >
+                        <span>
+                          B. The peer talked to the student about what most
+                          other students found challenging.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq1"
+                          value="C"
+                        >
+                        <span>
+                          C. The peer continued the conversation and learned
+                          the student wanted more resources outside of the
+                          textbook.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 2
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- KARI QUESTION 2 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq2"
+                data-screen-label="Question 2 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 2 of 10
+                  </p>
+
+                  <h3>
+                    Kari B – C722 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="C"
+                  >
+                    <legend>
+                      How did the peer transition from hearing about the
+                      student’s studying challenge to offering support?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq2"
+                          value="A"
+                        >
+                        <span>
+                          A. She told the student they needed to set aside some
+                          time for intentional studying.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq2"
+                          value="B"
+                        >
+                        <span>
+                          B. She suggested dropping the course until the
+                          student had more time.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq2"
+                          value="C"
+                        >
+                        <span>
+                          C. She introduced a relevant resource to the student
+                          to make studying more manageable.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq2"
+                          value="D"
+                        >
+                        <span>
+                          D. She recommended that the student take more
+                          detailed notes since the reading is so dense.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 3
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- KARI QUESTION 3 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq3"
+                data-screen-label="Question 3 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 3 of 10
+                  </p>
+
+                  <h3>
+                    Kari B – C722 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="C"
+                  >
+                    <legend>
+                      How did the peer make it easier for the student to take
+                      action after the call?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq3"
+                          value="A"
+                        >
+                        <span>
+                          A. She told the student to go on WGU Connect right
+                          after their call.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq3"
+                          value="B"
+                        >
+                        <span>
+                          B. She told the student to email their course
+                          instructor for the resource.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq3"
+                          value="C"
+                        >
+                        <span>
+                          C. She offered to send a follow-up email containing
+                          the link to the study resource.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq3"
+                          value="D"
+                        >
+                        <span>
+                          D. She provided affirmations to make the student feel
+                          better.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Outreach Example
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- =====================================================
+                   MITCHELL VIDEO
+              ====================================================== -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="video"
+                data-screen-label="Mitchell I – D322 Outreach"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Outreach Example
+                  </p>
+
+                  <h3>
+                    Mitchell I – D322 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="video-wrap">
+                  <iframe
+                    class="panopto-quiz-frame"
+                    src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=f667088b-b3fb-40ef-8d06-b4bd017df970&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all"
+                    data-src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=f667088b-b3fb-40ef-8d06-b4bd017df970&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all"
+                    allowfullscreen
+                    allow="autoplay"
+                    title="Mitchell I - D322 Outreach"
+                    aria-label="Panopto Embedded Video Player"
+                    aria-description="Mitchell I - D322 Outreach"
+                  ></iframe>
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 4
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- MITCHELL QUESTION 4 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq4"
+                data-screen-label="Question 4 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 4 of 10
+                  </p>
+
+                  <h3>
+                    Mitchell I – D322 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="B"
+                  >
+                    <legend>
+                      How did the peer validate the student’s challenge of
+                      being busy while working through school?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq4"
+                          value="A"
+                        >
+                        <span>
+                          A. The peer suggested the student wait to test until
+                          life was less busy.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq4"
+                          value="B"
+                        >
+                        <span>
+                          B. The peer acknowledged that balancing work, school,
+                          family, and other responsibilities can be
+                          challenging.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq4"
+                          value="C"
+                        >
+                        <span>
+                          C. The peer told the student to create a stricter
+                          study schedule.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq4"
+                          value="D"
+                        >
+                        <span>
+                          D. The peer recommended contacting the program mentor
+                          about an extension.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 5
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- MITCHELL QUESTION 5 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq5"
+                data-screen-label="Question 5 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 5 of 10
+                  </p>
+
+                  <h3>
+                    Mitchell I – D322 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="B"
+                  >
+                    <legend>
+                      How did the peer keep the outreach supportive rather than
+                      pressuring the student to use peer coaching?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq5"
+                          value="A"
+                        >
+                        <span>
+                          A. The peer scheduled an appointment for the student
+                          during the call.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq5"
+                          value="B"
+                        >
+                        <span>
+                          B. The peer presented peer coaching as an available
+                          option the student could use if needed.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq5"
+                          value="C"
+                        >
+                        <span>
+                          C. The peer asked the student to commit to attending
+                          a live event.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Outreach Example
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- =====================================================
+                   WINTER VIDEO
+              ====================================================== -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="video"
+                data-screen-label="Winter M – D216 Outreach"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Outreach Example
+                  </p>
+
+                  <h3>
+                    Winter M – D216 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="video-wrap">
+                  <iframe
+                    class="panopto-quiz-frame"
+                    src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=fc86016d-d400-4224-872b-b4bd017df955&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all"
+                    data-src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=fc86016d-d400-4224-872b-b4bd017df955&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all"
+                    allowfullscreen
+                    allow="autoplay"
+                    title="Winter M - D216 Outreach"
+                    aria-label="Panopto Embedded Video Player"
+                    aria-description="Winter M - D216 Outreach"
+                  ></iframe>
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 6
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- WINTER QUESTION 6 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq6"
+                data-screen-label="Question 6 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 6 of 10
+                  </p>
+
+                  <h3>
+                    Winter M – D216 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="B"
+                  >
+                    <legend>
+                      How did the peer normalize the student’s experience with
+                      the course material?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq6"
+                          value="A"
+                        >
+                        <span>
+                          A. The peer explained that most students fail the
+                          course the first time.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq6"
+                          value="B"
+                        >
+                        <span>
+                          B. The peer shared that she had taken the course
+                          herself and also found the terminology new to learn.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq6"
+                          value="C"
+                        >
+                        <span>
+                          C. The peer told the student that the terminology was
+                          not important for the assessment.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq6"
+                          value="D"
+                        >
+                        <span>
+                          D. The peer recommended skipping difficult
+                          terminology until later.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 7
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- WINTER QUESTION 7 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq7"
+                data-screen-label="Question 7 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 7 of 10
+                  </p>
+
+                  <h3>
+                    Winter M – D216 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="B"
+                  >
+                    <legend>
+                      How did the peer match a resource to the student’s need
+                      for additional help understanding course terminology and
+                      concepts?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq7"
+                          value="A"
+                        >
+                        <span>
+                          A. She recommended that the student reread the
+                          textbook.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq7"
+                          value="B"
+                        >
+                        <span>
+                          B. She recommended specific videos as an additional
+                          way to review the material.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq7"
+                          value="C"
+                        >
+                        <span>
+                          C. She told the student they should schedule an
+                          appointment with their course instructor.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq7"
+                          value="D"
+                        >
+                        <span>
+                          D. She suggested using flashcards.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 8
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- WINTER QUESTION 8 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq8"
+                data-screen-label="Question 8 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 8 of 10
+                  </p>
+
+                  <h3>
+                    Winter M – D216 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="C"
+                  >
+                    <legend>
+                      How did the peer offer an opportunity for more active
+                      support beyond independent studying?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq8"
+                          value="A"
+                        >
+                        <span>
+                          A. She offered to provide practice questions for the
+                          student.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq8"
+                          value="B"
+                        >
+                        <span>
+                          B. She told the student to attend a course instructor
+                          cohort.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq8"
+                          value="C"
+                        >
+                        <span>
+                          C. She told the student about a peer-led live event
+                          happening later that same day.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq8"
+                          value="D"
+                        >
+                        <span>
+                          D. She told the student she would send them a
+                          template for Cornell Notes.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Outreach Example
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- =====================================================
+                   AMANDA VIDEO
+              ====================================================== -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="video"
+                data-screen-label="Amanda A – D325 Outreach"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Outreach Example
+                  </p>
+
+                  <h3>
+                    Amanda A – D325 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="video-wrap">
+                  <iframe
+                    class="panopto-quiz-frame"
+                    src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=020ef5ab-a037-4cd2-8b83-b4bd017df922&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all"
+                    data-src="https://wgu.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=020ef5ab-a037-4cd2-8b83-b4bd017df922&amp;autoplay=false&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all"
+                    allowfullscreen
+                    allow="autoplay"
+                    title="Amanda A - D325 Outreach"
+                    aria-label="Panopto Embedded Video Player"
+                    aria-description="Amanda A - D325 Outreach"
+                  ></iframe>
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 9
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- AMANDA QUESTION 9 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq9"
+                data-screen-label="Question 9 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 9 of 10
+                  </p>
+
+                  <h3>
+                    Amanda A – D325 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="C"
+                  >
+                    <legend>
+                      How did the peer identify where the student needed the
+                      most support after an unsuccessful assessment attempt?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq9"
+                          value="A"
+                        >
+                        <span>
+                          A. The peer was familiar with this course and already
+                          knew most students struggle with PBQs.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq9"
+                          value="B"
+                        >
+                        <span>
+                          B. The peer told the student the biggest part of the
+                          test was on modules 6–8, and that’s what they should
+                          focus on.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq9"
+                          value="C"
+                        >
+                        <span>
+                          C. The peer asked the student about what they found to
+                          be the most challenging on the OA.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-next"
+                    type="button"
+                  >
+                    Next: Question 10
+                  </button>
+
+                </div>
+              </section>
+
+              <!-- AMANDA QUESTION 10 -->
+
+              <section
+                class="audio-screen"
+                data-screen-type="question"
+                data-question-name="aq10"
+                data-screen-label="Question 10 of 10"
+              >
+                <div class="audio-screen-header">
+
+                  <p class="eyebrow">
+                    Question 10 of 10
+                  </p>
+
+                  <h3>
+                    Amanda A – D325 Outreach
+                  </h3>
+
+                </div>
+
+                <div class="audio-question-body">
+
+                  <fieldset
+                    class="quiz-question"
+                    data-correct="C"
+                  >
+                    <legend>
+                      How did the peer reduce the effort required for the
+                      student to access the resources she recommended?
+                    </legend>
+
+                    <div class="option-list">
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq10"
+                          value="A"
+                        >
+                        <span>
+                          A. She said if they scheduled an appointment, she
+                          could share her screen on Webex and show them.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq10"
+                          value="B"
+                        >
+                        <span>
+                          B. She told the student the course instructor would
+                          have the most up-to-date knowledge of the resources
+                          available.
+                        </span>
+                      </label>
+
+                      <label class="radio-option">
+                        <input
+                          type="radio"
+                          name="aq10"
+                          value="C"
+                        >
+                        <span>
+                          C. She offered to send an email with the links and
+                          verbally explained where the resources could be
+                          found.
+                        </span>
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                </div>
+
+                <div class="audio-nav">
+
+                  <button
+                    class="secondary-button audio-back"
+                    type="button"
+                  >
+                    Back
+                  </button>
+
+                  <span class="nav-spacer"></span>
+
+                  <button
+                    class="primary-button audio-submit"
+                    type="submit"
+                  >
+                    Download Responses
+                  </button>
+
+                </div>
+              </section>
+
+              <p
+                id="audio-status"
+                class="audio-inline-status"
+                aria-live="polite"
+              ></p>
+
+            </div>
+          </form>
+</div></section></main><script>
+const audioQuizForm=document.querySelector('form'), audioStatus=document.querySelector('#audio-status');
+    const audioScreens =
+      [
+        ...audioQuizForm
+          .querySelectorAll(
+            ".audio-screen"
+          )
+      ];
+
+    const audioProgressBar =
+      document.getElementById(
+        "audio-progress-bar"
+      );
+
+    const audioProgressText =
+      document.getElementById(
+        "audio-progress-text"
+      );
+
+    const audioScreenCount =
+      document.getElementById(
+        "audio-screen-count"
+      );
+
+    let audioScreenIndex = 0;
+
+    function pauseOtherOutreachVideos(
+      activeScreen
+    ) {
+
+      audioQuizForm
+        .querySelectorAll(".panopto-quiz-frame")
+        .forEach(
+          iframe => {
+
+            const panoptoSrc =
+              iframe.dataset.src;
+
+            if (
+              activeScreen &&
+              activeScreen.contains(
+                iframe
+              )
+            ) {
+              if (
+                iframe.getAttribute("src") !==
+                panoptoSrc
+              ) {
+                iframe.setAttribute(
+                  "src",
+                  panoptoSrc
+                );
+              }
+            } else {
+              if (
+                iframe.getAttribute("src") !==
+                "about:blank"
+              ) {
+                iframe.setAttribute(
+                  "src",
+                  "about:blank"
+                );
+              }
+            }
+          }
+        );
+    }
+
+    function showAudioScreen(
+      index,
+      moveFocus = true
+    ) {
+
+      audioScreenIndex =
+        Math.max(
+          0,
+          Math.min(
+            index,
+            audioScreens.length - 1
+          )
+        );
+
+      audioScreens.forEach(
+        (
+          screen,
+          i
+        ) =>
+          screen
+            .classList
+            .toggle(
+              "active",
+              i ===
+                audioScreenIndex
+            )
+      );
+
+      const active =
+        audioScreens[
+          audioScreenIndex
+        ];
+
+      pauseOtherOutreachVideos(
+        active
+      );
+
+      const percent =
+        (
+          (
+            audioScreenIndex + 1
+          ) /
+          audioScreens.length
+        ) *
+        100;
+
+      audioProgressBar
+        .style.width =
+        `${percent}%`;
+
+      audioScreenCount
+        .textContent =
+        `${audioScreenIndex + 1} of ${audioScreens.length}`;
+
+      if (
+        active.dataset
+          .screenType ===
+        "video"
+      ) {
+
+        const videoNumber =
+          audioScreens
+            .slice(
+              0,
+              audioScreenIndex + 1
+            )
+            .filter(
+              screen =>
+                screen.dataset
+                  .screenType ===
+                "video"
+            )
+            .length;
+
+        audioProgressText
+          .textContent =
+          `Outreach Example ${videoNumber} of 4`;
+
+      } else {
+
+        audioProgressText
+          .textContent =
+          active.dataset
+            .screenLabel ||
+          "Question";
+      }
+
+      const back =
+        active.querySelector(
+          ".audio-back"
+        );
+
+      if (back) {
+        back.disabled =
+          audioScreenIndex === 0;
+      }
+
+      audioStatus.textContent =
+        "";
+
+      audioStatus.className =
+        "audio-inline-status";
+
+      if (moveFocus) {
+
+        const heading =
+          active.querySelector(
+            "h3, legend"
+          );
+
+        if (heading) {
+
+          heading.setAttribute(
+            "tabindex",
+            "-1"
+          );
+
+          heading.focus({
+            preventScroll: true
+          });
+        }
+      }
+    }
+
+    audioQuizForm
+      .addEventListener(
+        "click",
+        event => {
+
+          const nextButton =
+            event.target.closest(
+              ".audio-next"
+            );
+
+          const backButton =
+            event.target.closest(
+              ".audio-back"
+            );
+
+          if (backButton) {
+
+            showAudioScreen(
+              audioScreenIndex - 1
+            );
+
+            return;
+          }
+
+          if (!nextButton) {
+            return;
+          }
+
+          const active =
+            audioScreens[
+              audioScreenIndex
+            ];
+
+          if (
+            active.dataset
+              .screenType ===
+            "question"
+          ) {
+
+            const questionName =
+              active.dataset
+                .questionName;
+
+            const selected =
+              audioQuizForm
+                .querySelector(
+                  `input[name="${questionName}"]:checked`
+                );
+
+            if (!selected) {
+
+              audioStatus
+                .textContent =
+                "Choose an answer before continuing.";
+
+              audioStatus
+                .className =
+                "audio-inline-status error-text";
+
+              const firstOption =
+                active.querySelector(
+                  `input[name="${questionName}"]`
+                );
+
+              if (firstOption) {
+                firstOption.focus();
+              }
+
+              return;
+            }
+          }
+
+          showAudioScreen(
+            audioScreenIndex + 1
+          );
+        }
+      );
+
+    audioQuizForm
+      .addEventListener(
+        "change",
+        event => {
+
+          if (
+            event.target.matches(
+              'input[type="radio"]'
+            )
+          ) {
+            audioStatus.textContent =
+              "";
+
+            audioStatus.className =
+              "audio-inline-status";
+          }
+        }
+      );
+
+    showAudioScreen(
+      0,
+      false
+    );
+function makeReport(rows,score){
+ const objects=['','<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];
+ const pages=[], navy='0 .15 .33';
+ let stream='',y;
+ const ctx=document.createElement('canvas').getContext('2d');
+ function write(str,size,bold,color=navy){
+   const safe=str.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^ -~]/g,' ').replace(/[()\\]/g,'\\$&');
+   stream+=`BT ${color} rg /F${bold?2:1} ${size} Tf 48 ${y} Td (${safe}) Tj ET\n`;
+   y-=size+5;
+ }
+ function wrap(str,bold){
+   ctx.font=(bold?'bold ':'')+'11px Arial';
+   const lines=[''];
+   for(const word of str.split(/\s+/)){
+     const line=(lines.at(-1)+' '+word).trim();
+     if(ctx.measureText(line).width>498) lines.push(word);
+     else lines[lines.length-1]=line;
+   }
+   return lines;
+ }
+ function closePage(){
+   const id=objects.length;
+   pages.push(id+' 0 R');
+   objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${id+1} 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
+ }
+ rows.forEach((r,i)=>{
+   const q=wrap(r.question,true),a=wrap('Your answer: '+r.answer,false);
+   if(!i || y-16*(q.length+a.length)-45<40 || i===5){
+     if(i)closePage();
+     y=742;stream='';
+     write('OUTREACH      /      PAGE '+(pages.length+1),10,true,'0 .32 .68');
+     y-=12;write('What Did You Hear?',22,true);
+     write('Score: '+score+' / '+rows.length+'       |       '+new Date().toLocaleDateString('en-US'),11,true);
+     y-=20;
+   }
+   write((i+1)+'   /   '+r.call+'     |     '+(r.ok?'Correct':'Incorrect'),11,true,r.ok?'0 .39 .23':'.7 .12 .1');
+   q.forEach(line=>write(line,11,true));
+   y-=3;a.forEach(line=>write(line,11,false));
+   y-=21;
+ });
+ closePage();
+ objects[2]=`<< /Type /Pages /Kids [${pages.join(' ')}] /Count ${pages.length} >>`;
+ let pdf='%PDF-1.4\n',xref='xref\n0 '+objects.length+'\n0000000000 65535 f \n';
+ objects.forEach((obj,id)=>{
+   if(!id)return;
+   xref+=String(pdf.length).padStart(10,'0')+' 00000 n \n';
+   pdf+=id+' 0 obj\n'+obj+'\nendobj\n';
+ });
+ return new Blob([pdf,xref,'trailer\n<< /Size '+objects.length+' /Root 1 0 R >>\nstartxref\n'+pdf.length+'\n%%EOF'],{type:'application/pdf'});
+}
+audioQuizForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ const rows=[];
+ for(const box of audioQuizForm.querySelectorAll('fieldset')){
+   const screen=box.closest('.audio-screen'),choice=box.querySelector(':checked');
+   if(!choice){
+     showAudioScreen(audioScreens.indexOf(screen));
+     audioStatus.textContent='Choose an answer before downloading your responses.';
+     box.querySelector('input').focus();return;
+   }
+   const clean=node=>node.textContent.trim().replace(/\s+/g,' ');
+   rows.push({call:clean(screen.querySelector('h3')),question:clean(box.querySelector('legend')),answer:clean(choice.parentElement),ok:choice.value===box.dataset.correct});
+ }
+ const score=rows.filter(r=>r.ok).length;
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(makeReport(rows,score));
+ link.download='Outreach-What-Did-You-Hear.pdf';
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ audioStatus.textContent='Score: '+score+' / '+rows.length+'. Check your downloads for the PDF and upload it on the next Canvas assignment page.';
+});
+</script>
+ 
+ <script>
+(function () {
+  let lastHeight = 0;
+
+  function resizeIframe() {
+    const content = document.querySelector("main");
+
+    if (!content) return;
+
+    const height = Math.ceil(
+      content.getBoundingClientRect().height
+    ) + 10;
+
+    if (Math.abs(height - lastHeight) > 2) {
+      lastHeight = height;
+
+      window.parent.postMessage({
+        subject: "lti.frameResize",
+        height: height
+      }, "*");
+    }
+  }
+
+  window.addEventListener("load", resizeIframe);
+  window.addEventListener("resize", resizeIframe);
+
+  const observer = new ResizeObserver(resizeIframe);
+  observer.observe(document.querySelector("main"));
+
+  if (document.fonts) {
+    document.fonts.ready.then(resizeIframe);
+  }
+
+  resizeIframe();
+})();
+</script>
+ 
+ </body></html>
