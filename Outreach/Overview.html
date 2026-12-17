@@ -314,7 +314,16 @@
  @media(max-width:800px){.activity-grid{grid-template-columns:1fr}.big-heading{font-size:2.25rem}}
  .section{padding-block:clamp(24px,4vw,48px)} .hero-copy{margin-bottom:0}
  fieldset{min-width:0} .audio-nav{flex-wrap:wrap} .section-heading{overflow-wrap:anywhere}
- </style></head><body><main>  <section class="section section-navy" id="start">
+ 
+    .duration {margin:22px 0 0; padding-left:16px; border-left:4px solid var(--green)}
+    .duration strong {display:block; color:var(--green)}
+    .guidelines {margin:30px 0 0; background:white; color:var(--navy); border-radius:16px; box-shadow:var(--shadow)}
+    .guidelines div {display:grid; grid-template-columns:25% 1fr; gap:22px; align-items:center; padding:clamp(20px,3vw,34px); font-size:1.1rem}
+    .guidelines div + div {border-top:1px solid #cbdbe7}
+    .guidelines dt {font-weight:800}
+    .guidelines dd {margin:0}
+    @media(max-width:760px){.guidelines div{grid-template-columns:1fr;gap:6px}}
+  </style></head><body><main>  <section class="section section-navy" id="start">
     <div class="section-inner">
 
       <h1 class="big-heading hero-title">
@@ -324,6 +333,7 @@
       <p class="hero-copy">
         Build outreach conversations that feel supportive, curious, and useful.
       </p>
+      <p class="duration"><strong>Estimated duration</strong> 1.25 hours (75 minutes) over a 2-week period</p>
     </div>
   </section>
 
@@ -418,6 +428,26 @@ Work through the three steps in order in Canvas.
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="section-inner">
+      <h2 class="section-heading">Before You Begin</h2>
+      <dl class="guidelines">
+        <div>
+          <dt>Required Assignment</dt>
+          <dd>If you’ve been added to this learning path, your leadership has assigned it as a required development activity.</dd>
+        </div>
+        <div>
+          <dt>Complete in Order</dt>
+          <dd>Watch <em>Mindset of Outreach</em> before starting <em>What Did You Hear?</em> Download your responses and upload the PDF to the next Canvas assignment. Then read <em>Resource Matching Vs. Resource Dumping</em> before taking the matching quiz.</dd>
+        </div>
+        <div>
+          <dt>Prioritize Direct-Leader Tasks</dt>
+          <dd>Tasks assigned by your direct leader take priority over Development Program learning path activities. Plan your learning path work around those responsibilities.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 </main>
